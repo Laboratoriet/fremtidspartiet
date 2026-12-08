@@ -45,6 +45,12 @@ AI chat for www.fremtidspartiet.no. Fork of Morphic (miurla/morphic), Next.js 15
 ## Layout
 - The chat root (`components/chat.tsx`) is `h-dvh` and only the message list scrolls. No ancestor has a fixed height (body is `min-h-screen` so `/manifest` can scroll); with `h-full` the page grew past the viewport after the first message and the header and send row scrolled away.
 
+## Start page (2026-12-08)
+- `/` is the chat first, content below: `Chat` with `frontPage` renders `components/front-page.tsx` under the empty chat and lets the page scroll (`min-h-dvh`); after the first message the chat takes the viewport (`h-dvh`) and the content is gone.
+- Text lives in `lib/front-page/content.ts`. Everything clickable there puts a question in the chat field; nothing sends on its own.
+- Look: near-monochrome, Schibsted Grotesk, theme follows the system. The only colour is the idea thumbnails, `--field-*` gradients in `globals.css` (the 2019 site's colour fields).
+- App screenshots in `public/images/demokrati-app-*.jpg` come from the Figma Make prototype (`Projects/fremtidspartiet-app`), which is not hosted anywhere yet.
+
 ## Rules
 - Direkte (mode key `kort`) is the default and must stay short (2–4 sentences). Check with the smoke script after any prompt change.
 - Facts about the project come only from the prompt module; the assistant must never invent people, numbers or contact details, and never name the studio behind it.

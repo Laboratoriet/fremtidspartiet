@@ -15,6 +15,7 @@ import { ChatHeader } from './chat-header'
 import { ChatMessages } from './chat-messages'
 import { ChatPanel } from './chat-panel'
 import { PublicQuestion } from './empty-screen'
+import { FrontPage } from './front-page'
 
 // Define section structure
 interface ChatSection {
@@ -29,7 +30,8 @@ export function Chat({
   query,
   models,
   user,
-  publicQuestions
+  publicQuestions,
+  frontPage = false
 }: {
   id: string
   savedMessages?: Message[]
@@ -37,6 +39,8 @@ export function Chat({
   models?: Model[]
   user: User | null
   publicQuestions?: PublicQuestion[]
+  /** Show the start page content below the empty chat */
+  frontPage?: boolean
 }) {
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   const [isAtBottom, setIsAtBottom] = useState(true)
@@ -64,6 +68,7 @@ export function Chat({
     handleSubmit,
     status,
     setMessages,
+    setInput,
     stop,
     append,
     data,
@@ -108,6 +113,26 @@ export function Chat({
   }, [models, selectedModelId, setMessages])
 
   const isLoading = status === 'submitted' || status === 'streaming'
+
+  // Before the first message the start page is an ordinary scrolling page.
+  // After it, the chat takes over the viewport.
+  const showFrontPage = frontPage && messages.length === 0
+
+  useEffect(() => {
+    if (frontPage && messages.length > 0) window.scrollTo(0, 0)
+  }, [frontPage, messages.length])
+
+  // Picking something on the start page puts its question in the chat field
+  const askFromFrontPage = (question: string) => {
+    setInput(question)
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
+    document
+      .querySelector<HTMLTextAreaElement>('textarea[name="input"]')
+      ?.focus({ preventScroll: true })
+  }
 
   // Convert messages array to sections array
   const sections = useMemo<ChatSection[]>(() => {
@@ -260,7 +285,7 @@ export function Chat({
     // h-dvh, not h-full: no ancestor has a fixed height (body is min-h-screen so
     // /manifest can scroll), and without one the message list grows past the
     // viewport, the page scrolls, and the header and send row end up off-screen
-    <div className="flex flex-col h-dvh">
+    <div className={cn('flex flex-col', showFrontPage ? 'min-h-dvh' : 'h-dvh')}>
       <ChatHeader
         models={models || []}
         selectedModel={selectedModel}
@@ -269,7 +294,7 @@ export function Chat({
       />
       <div
         className={cn(
-          'flex-1 min-h-0 overflow-hidden',
+          showFrontPage ? 'shrink-0' : 'flex-1 min-h-0 overflow-hidden',
           messages.length > 0 ? '' : 'flex'
         )}
       >
@@ -297,9 +322,15 @@ export function Chat({
           models={models}
           showScrollToBottomButton={!isAtBottom}
           scrollContainerRef={scrollContainerRef}
-          publicQuestions={publicQuestions}
+          frontPage={showFrontPage}
         />
       </div>
+      {showFrontPage && (
+        <FrontPage
+          onAsk={askFromFrontPage}
+          publicQuestions={publicQuestions}
+        />
+      )}
     </div>
   )
 }

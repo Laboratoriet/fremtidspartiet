@@ -1,76 +1,30 @@
-import { Button } from '@/components/ui/button'
 import { exampleMessages } from '@/lib/feed/examples'
-import { ArrowRight } from 'lucide-react'
 
 export type PublicQuestion = { question: string; createdAt: number }
 
-
-function QuestionButton({
-  label,
-  message,
-  onSelect
-}: {
-  label: string
-  message: string
-  onSelect: (message: string) => void
-}) {
-  return (
-    <Button
-      variant="link"
-      className="h-auto p-0 text-base whitespace-normal text-left justify-start"
-      name={message}
-      onClick={() => onSelect(message)}
-    >
-      <ArrowRight size={16} className="mr-2 shrink-0 text-muted-foreground" />
-      {label}
-    </Button>
-  )
-}
-
+/** Starter questions under the chat field on the start page. */
 export function EmptyScreen({
-  submitMessage,
-  publicQuestions = [],
-  className
+  submitMessage
 }: {
   submitMessage: (message: string) => void
-  publicQuestions?: PublicQuestion[]
-  className?: string
 }) {
   return (
-    <div className={`mx-auto w-full transition-all ${className}`}>
-      <div className="bg-background p-2">
-        <div className="mt-2 flex flex-col items-start space-y-2 mb-4">
-          {exampleMessages.map((message, index) => (
-            <QuestionButton
-              key={index}
-              label={message.heading}
-              message={message.message}
-              onSelect={submitMessage}
-            />
-          ))}
-        </div>
-
-        {publicQuestions.length > 0 && (
-          <section aria-labelledby="andre-har-spurt" className="mt-6 mb-4">
-            <h2
-              id="andre-har-spurt"
-              className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground"
-            >
-              Andre har spurt
-            </h2>
-            <div className="flex flex-col items-start space-y-2">
-              {publicQuestions.map(item => (
-                <QuestionButton
-                  key={item.createdAt + item.question}
-                  label={item.question}
-                  message={item.question}
-                  onSelect={submitMessage}
-                />
-              ))}
-            </div>
-          </section>
-        )}
-      </div>
-    </div>
+    <ul
+      aria-label="Forslag til spørsmål"
+      className="mt-6 flex flex-wrap justify-center gap-2"
+    >
+      {exampleMessages.map(example => (
+        <li key={example.heading}>
+          <button
+            type="button"
+            name={example.message}
+            onClick={() => submitMessage(example.message)}
+            className="h-10 rounded-full border px-3.5 text-sm font-medium text-muted-foreground transition-colors duration-200 ease-out hover:border-foreground/40 hover:text-foreground active:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+          >
+            {example.heading}
+          </button>
+        </li>
+      ))}
+    </ul>
   )
 }

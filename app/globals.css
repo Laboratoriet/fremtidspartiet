@@ -34,6 +34,12 @@
 
     --radius: 0.5rem;
 
+    /* Colour fields from the 2019 site, used as idea thumbnails on the start page */
+    --field-violet: linear-gradient(160deg, #9879ee 10%, #e07b9c 90%);
+    --field-teal: linear-gradient(130deg, #00b8c8 5%, #00cf9a 60%, #b6e86a 110%);
+    --field-dusk: linear-gradient(175deg, #4a2f6f 0%, #c2475a 55%, #f58a4d 100%);
+    --field-blue: linear-gradient(200deg, #b9a7f5 0%, #6f8df2 55%, #2f6fe8 100%);
+
     --chart-1: 12 76% 61%;
 
     --chart-2: 173 58% 39%;
@@ -74,7 +80,7 @@
     --secondary-foreground: 0 0% 98%;
 
     --muted: 240 3.7% 15.9%;
-    --muted-foreground: 0 0% 98%;
+    --muted-foreground: 240 5% 64.9%;
 
     --accent: 240 3.7% 15.9%;
     --accent-foreground: 0 0% 98%;

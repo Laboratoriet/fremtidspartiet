@@ -9,7 +9,7 @@ import { createClient } from '@/lib/supabase/server'
 import { cn } from '@/lib/utils'
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Inter as FontSans } from 'next/font/google'
+import { Schibsted_Grotesk as FontSans } from 'next/font/google'
 import './globals.css'
 
 const fontSans = FontSans({
@@ -69,7 +69,8 @@ export default async function RootLayout({
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
+          defaultTheme="system"
+          enableSystem
           disableTransitionOnChange
         >
           <SidebarProvider defaultOpen={false}>

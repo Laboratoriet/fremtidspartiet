@@ -15,6 +15,12 @@ export default async function IndexPage() {
     createdAt
   }))
   return (
-    <Chat id={id} models={models} user={user} publicQuestions={publicQuestions} />
+    <Chat
+      id={id}
+      models={models}
+      user={user}
+      publicQuestions={publicQuestions}
+      frontPage
+    />
   )
 }

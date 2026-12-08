@@ -9,13 +9,13 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import Textarea from 'react-textarea-autosize'
 import { useArtifact } from './artifact/artifact-context'
-import { EmptyScreen, PublicQuestion } from './empty-screen'
+import { EmptyScreen } from './empty-screen'
 import { SearchModeToggle } from './search-mode-toggle'
 import { Button } from './ui/button'
-import { IconLogo } from './ui/icons'
 
 interface ChatPanelProps {
-  publicQuestions?: PublicQuestion[]
+  /** Start page: the empty chat fills the first screen and the page scrolls on below it */
+  frontPage?: boolean
   input: string
   handleInputChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void
   handleSubmit: (e: React.FormEvent<HTMLFormElement>) => void
@@ -33,7 +33,7 @@ interface ChatPanelProps {
 }
 
 export function ChatPanel({
-  publicQuestions,
+  frontPage,
   input,
   handleInputChange,
   handleSubmit,
@@ -119,16 +119,16 @@ export function ChatPanel({
         'w-full bg-background group/form-container shrink-0',
         messages.length > 0
           ? 'sticky bottom-0 px-2 pb-4'
-          : 'px-6 flex flex-col justify-center h-full'
+          : cn(
+              'px-6 flex flex-col justify-center',
+              frontPage ? 'min-h-[calc(92svh-4rem)] pb-16' : 'h-full'
+            )
       )}
     >
       {messages.length === 0 && (
-        <div className="mb-10 flex flex-col items-center gap-4">
-          <IconLogo className="size-12 text-muted-foreground" />
-          <p className="text-center text-2xl font-semibold md:text-3xl">
-            La oss snakke om fremtiden.
-          </p>
-        </div>
+        <h1 className="mb-6 text-balance text-center text-2xl font-medium tracking-tight md:text-3xl">
+          Lei av det politiske spillet?
+        </h1>
       )}
       <form
         onSubmit={handleSubmit}
@@ -157,7 +157,11 @@ export function ChatPanel({
             tabIndex={0}
             onCompositionStart={handleCompositionStart}
             onCompositionEnd={handleCompositionEnd}
-            placeholder="Still et spørsmål..."
+            placeholder={
+              messages.length === 0
+                ? 'Spør Veiviseren om fremtiden'
+                : 'Still et spørsmål...'
+            }
             spellCheck={false}
             value={input}
             disabled={isLoading || isToolInvocationInProgress()}
@@ -229,7 +233,6 @@ export function ChatPanel({
                 target: { value: message }
               } as React.ChangeEvent<HTMLTextAreaElement>)
             }}
-            publicQuestions={publicQuestions}
           />
         )}
       </form>

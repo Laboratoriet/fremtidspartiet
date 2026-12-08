@@ -1,10 +1,8 @@
 import { relatedSchema } from '@/lib/schema/related'
 import { CoreMessage, generateObject } from 'ai'
-import {
-    getModel,
-    getToolCallModel,
-    isToolCallSupported
-} from '../utils/registry'
+import { getModel } from '../utils/registry'
+
+const RELATED_QUESTIONS_MODEL = 'openai:gpt-4.1-mini'
 
 const RELATED_QUESTIONS_PROMPT = `Du foreslår tre oppfølgingsspørsmål til en samtale med Veiviseren, AI-samtalepartneren til Fremtidspartiet – et spekulativt prosjekt om politikk, teknologi og fremtid (ikke et registrert parti, og ikke Fremskrittspartiet).
 
@@ -15,10 +13,7 @@ Regler:
 - Nevn aldri Fremskrittspartiet, FrP eller andre politiske partier med mindre brukeren selv har tatt dem opp.
 - Ingen nummerering, ingen forklaringer – bare de tre spørsmålene.`
 
-export async function generateRelatedQuestions(
-  messages: CoreMessage[],
-  model: string
-) {
+export async function generateRelatedQuestions(messages: CoreMessage[]) {
   // End with a user turn: current Claude models reject a conversation that
   // ends with an assistant message (treated as prefill), and the request is
   // clearer for every provider this way.
@@ -30,13 +25,10 @@ export async function generateRelatedQuestions(
     }
   ]
 
-  const supportedModel = isToolCallSupported(model)
-  const currentModel = supportedModel
-    ? getModel(model)
-    : getToolCallModel(model)
-
+  // A small fixed model: this is a short structured job, and the newest
+  // Claude models reject the forced tool call generateObject relies on.
   const result = await generateObject({
-    model: currentModel,
+    model: getModel(RELATED_QUESTIONS_MODEL),
     system: RELATED_QUESTIONS_PROMPT,
     messages: lastMessages,
     schema: relatedSchema

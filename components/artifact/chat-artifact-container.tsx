@@ -31,8 +31,9 @@ export function ChatArtifactContainer({
   }, [state.isOpen])
 
   return (
-    <div className="flex-1 min-h-0 flex">
-      <div className="absolute p-4 z-50 transition-opacity duration-1000">
+    <div className="group/shell flex-1 min-h-0 flex">
+      {/* No sidebar button on the start page (Chat marks itself with data-front-page) */}
+      <div className="absolute p-4 z-50 transition-opacity duration-1000 group-has-[[data-front-page]]/shell:hidden">
         {(!open || isMobileSidebar) && (
           <SidebarTrigger className="animate-fade-in" />
         )}

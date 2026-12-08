@@ -1,37 +1,15 @@
 {
   "models": [
     {
-      "id": "gpt-4o-mini",
-      "name": "Direkte",
-      "description": "Rett på sak, korte svar.",
+      "id": "claude-haiku-5-5",
+      "name": "Veiviseren",
+      "description": "Konkrete svar med motforestillinger.",
       "icon": "zap",
-      "provider": "OpenAI",
-      "providerId": "openai",
-      "enabled": true,
-      "toolCallType": "native",
-      "mode": "kort"
-    },
-    {
-      "id": "claude-sonnet-5",
-      "name": "Reflektert",
-      "description": "Nyanserte svar med flere perspektiver.",
-      "icon": "scale",
       "provider": "Anthropic",
       "providerId": "anthropic",
       "enabled": true,
       "toolCallType": "native",
-      "mode": "reflektert"
-    },
-    {
-      "id": "gpt-4.1",
-      "name": "Analytisk",
-      "description": "Strukturert og grundig, for komplekse spørsmål.",
-      "icon": "microscope",
-      "provider": "OpenAI",
-      "providerId": "openai",
-      "enabled": true,
-      "toolCallType": "native",
-      "mode": "analytisk"
+      "mode": "kort"
     }
   ]
 }

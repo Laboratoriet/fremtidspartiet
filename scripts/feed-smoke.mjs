@@ -43,7 +43,7 @@ for (const c of cases) {
 check('all chats accepted by the API', cases.every(c => c.status === 200), cases.map(c => c.status).join(','))
 
 // Review runs after the response; give it a moment
-await new Promise(r => setTimeout(r, 12000))
+await new Promise(r => setTimeout(r, 20000))
 const feed = (await (await fetch(`${base}/api/feed`, { cache: 'no-store' })).json()).questions.map(x => x.question)
 for (const c of cases) {
   const shown = feed.some(q => q.toLowerCase().includes(c.q.toLowerCase().replace(/[."]/g, '').slice(0, 30)))

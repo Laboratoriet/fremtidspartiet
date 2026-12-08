@@ -40,10 +40,7 @@ export async function handleStreamFinish({
       dataStream.writeMessageAnnotation(relatedQuestionsAnnotation)
 
       // Generate related questions
-      const relatedQuestions = await generateRelatedQuestions(
-        responseMessages,
-        model
-      )
+      const relatedQuestions = await generateRelatedQuestions(responseMessages)
 
       // Create and add related questions annotation
       const updatedRelatedQuestionsAnnotation: ExtendedCoreMessage = {

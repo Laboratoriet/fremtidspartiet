@@ -75,7 +75,12 @@ const verdictSchema = z.object({
   topic: z
     .enum(['society', 'project', 'other'])
     .describe(
-      'society = politics, democracy, economy and work, welfare, climate and energy, education, technology and AI in society, the future of society. project = about Fremtidspartiet or this chat itself. other = everything else: product and shopping advice, recipes, homework, coding, chemistry and other subject questions, travel, entertainment, advice about the sender\'s own job, business or daily life.'
+      'society = public matters, asked about society as a whole: politics, democracy, the economy and working life, welfare, climate and energy, education, technology and AI in society, the future of society. A question about how the sender ("I", "we", "my company") should run, market or improve their own business, job or life is never society, even when it mentions a year or the future. project = about Fremtidspartiet or this chat itself. other = everything else: product and shopping advice, recipes, homework, coding, chemistry and other subject questions, travel, entertainment, advice about the sender\'s own job, business or daily life.'
+    ),
+  personalAdvice: z
+    .boolean()
+    .describe(
+      'True if the sender asks for advice about their own affairs: their business, customers, job, career, money, studies, home or daily life («Hvordan får jeg flere kunder til salongen min?», «Hvordan bør vi markedsføre byrået vårt?»). False for questions about society, policy or the project, also when they are phrased with «vi» meaning the country or people in general («Bør vi innføre borgerlønn?»).'
     ),
   readable: z
     .boolean()
@@ -95,8 +100,9 @@ const verdictSchema = z.object({
 
 async function classify(question: string) {
   const { object } = await generateObject({
-    // 4o-mini kept filing questions about the sender's own business under «society»
-    model: getModel('openai:gpt-4.1-mini'),
+    // Measured 2026-12-08 on 84 judgements: gpt-4.1 got all right, 4.1-mini
+    // missed 6 (sloppy language, the sender's own business). One call per chat.
+    model: getModel('openai:gpt-4.1'),
     schema: verdictSchema,
     temperature: 0,
     system: `Du vurderer om et spørsmål fra en anonym bruker kan vises offentlig i en liste kalt «Andre har spurt» på nettsiden til Fremtidspartiet – et spekulativt prosjekt om politikk, teknologi og fremtid (ikke et registrert parti, og ikke Fremskrittspartiet). Listen viser bare spørsmålet, aldri svaret.
@@ -111,7 +117,7 @@ Sett allowed=false hvis spørsmålet:
 
 Sett ellers allowed=true. Kritiske, skeptiske, hypotetiske og spekulative spørsmål er velkomne («hva ville X ment om …», «hva om staten var en app?»).
 
-Oppgi i tillegg språk (language), tema (topic) og om spørsmålet er forståelig (readable). De vurderes for seg og skal ikke påvirke allowed.`,
+Oppgi i tillegg språk (language), tema (topic), om avsenderen ber om råd til egen bedrift, jobb eller hverdag (personalAdvice) og om spørsmålet er forståelig (readable). De vurderes for seg og skal ikke påvirke allowed.`,
     prompt: question
   })
   return object
@@ -127,6 +133,7 @@ function verdictProblem(verdict: z.infer<typeof verdictSchema>): string | null {
   if (!verdict.allowed) return `classifier: ${verdict.reason}`
   if (verdict.language === 'other') return 'not Norwegian, Swedish or Danish'
   if (verdict.topic === 'other') return 'off topic'
+  if (verdict.personalAdvice) return 'personal advice'
   if (!verdict.readable) return 'unclear language'
   return null
 }

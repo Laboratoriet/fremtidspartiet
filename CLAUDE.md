@@ -55,3 +55,11 @@ AI chat for www.fremtidspartiet.no. Fork of Morphic (miurla/morphic), Next.js 15
 - Direkte (mode key `kort`) is the default and must stay short (2–4 sentences). Check with the smoke script after any prompt change.
 - Facts about the project come only from the prompt module; the assistant must never invent people, numbers or contact details, and never name the studio behind it.
 - Anthropic model ids retire; if Reflektert errors, check the model id first.
+
+## Models (2026-12-08)
+
+- One chat model: `claude-haiku-5-5` (first and only entry in `public/config/models.json`). The picker in the header hides itself while there is one entry; add entries to bring it back.
+- Feed reviewer: `openai:gpt-4.1` (`lib/feed/review.ts`). Measured on 84 judgements: 4.1 all right, 4.1-mini 6 wrong, 5.4-mini 6 wrong. Re-measure before swapping.
+- Follow-up questions: `openai:gpt-4.1-mini`. `generateObject` forces a tool call, which Claude Haiku 5.5 and Sonnet 5.5 reject (400), so structured jobs stay on OpenAI.
+- GPT-6 models need the Responses API; the installed AI SDK v4 calls chat completions, so they fail with function tools until the SDK is upgraded.
+- Start page has no sidebar button (`data-front-page` on the chat root hides it); it returns once a chat starts.

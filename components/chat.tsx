@@ -4,7 +4,7 @@ import { CHAT_ID } from '@/lib/constants'
 import { useSearchMode } from '@/lib/hooks/use-search-mode'
 import { Model } from '@/lib/types/models'
 import { cn, createModelId } from '@/lib/utils'
-import { getCookie } from '@/lib/utils/cookies'
+import { getCookie, setCookie } from '@/lib/utils/cookies'
 import { useChat } from '@ai-sdk/react'
 import { User } from '@supabase/supabase-js'
 import { ChatRequestOptions } from 'ai'
@@ -52,13 +52,13 @@ export function Chat({
 
   // Update selected model ID from cookie
   useEffect(() => {
+    if (!models || models.length === 0) return
     const savedModelId = getCookie('selectedModelId')
-    if (savedModelId) {
-      setSelectedModelId(savedModelId)
-    } else if (models && models.length > 0) {
-      const defaultModelId = createModelId(models[0])
-      setSelectedModelId(defaultModelId)
-    }
+    const known = models.some(m => createModelId(m) === savedModelId)
+    // A cookie from an earlier model list falls back to the default
+    const modelId = known && savedModelId ? savedModelId : createModelId(models[0])
+    if (!known) setCookie('selectedModelId', modelId)
+    setSelectedModelId(modelId)
   }, [models])
 
   const {
@@ -96,20 +96,6 @@ export function Chat({
     () => models?.find(m => createModelId(m) === selectedModelId),
     [models, selectedModelId]
   )
-
-  // Reset chat if selected model is invalid
-  useEffect(() => {
-    const savedModelId = getCookie('selectedModelId')
-    if (
-      models &&
-      models.length > 0 &&
-      savedModelId &&
-      !models.some(m => createModelId(m) === savedModelId)
-    ) {
-      console.log('Clearing chat history due to invalid model')
-      setMessages([])
-    }
-  }, [models, selectedModelId, setMessages])
 
   const isLoading = status === 'submitted' || status === 'streaming'
 
@@ -272,12 +258,16 @@ export function Chat({
     // h-dvh, not h-full: no ancestor has a fixed height (body is min-h-screen so
     // /manifest can scroll), and without one the message list grows past the
     // viewport, the page scrolls, and the header and send row end up off-screen
-    <div className={cn('flex flex-col', showFrontPage ? 'min-h-dvh' : 'h-dvh')}>
+    <div
+      data-front-page={showFrontPage ? '' : undefined}
+      className={cn('flex flex-col', showFrontPage ? 'min-h-dvh' : 'h-dvh')}
+    >
       <ChatHeader
         models={models || []}
         selectedModel={selectedModel}
         setSelectedModelId={setSelectedModelId}
         user={user}
+        frontPage={showFrontPage}
       />
       <div
         className={cn(

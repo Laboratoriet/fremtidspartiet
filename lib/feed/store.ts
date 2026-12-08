@@ -27,8 +27,9 @@ const FEED_MAX_ENTRIES = 200
  *   1  harmless questions on any topic, any language
  *   2  Norwegian, Swedish or Danish, about society or the project (2026-12-08)
  *   3  also understandable language; obvious typos are corrected (2026-12-08)
+ *   4  no advice about the sender's own business, job or daily life (2026-12-08)
  */
-export const FEED_RULES_VERSION = 3
+export const FEED_RULES_VERSION = 4
 
 export type FeedQuestion = {
   chatId: string

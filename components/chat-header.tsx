@@ -9,15 +9,15 @@ import {
   ChevronsUpDown,
   MessageCirclePlus
 } from 'lucide-react'
-import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import GuestMenu from './guest-menu'
+import { HomeLink } from './home-link'
 import { ModelIcon } from './model-icon'
 import { Button } from './ui/button'
 import { IconLogo } from './ui/icons'
 import { Command, CommandEmpty, CommandItem, CommandList } from './ui/command'
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover'
+import { useSidebar } from './ui/sidebar'
 import UserMenu from './user-menu'
 
 interface ChatHeaderProps {
@@ -34,7 +34,7 @@ export function ChatHeader({
   user
 }: ChatHeaderProps) {
   const [open, setOpen] = useState(false)
-  const router = useRouter()
+  const { open: sidebarOpen, isMobile } = useSidebar()
 
   const handleModelSelect = (modelId: string) => {
     setSelectedModelId(modelId)
@@ -46,22 +46,29 @@ export function ChatHeader({
     <ModelIcon model={model} className="mr-2 size-5 text-muted-foreground/80" />
   )
 
+  // Full page load, see HomeLink
   const handleNewChat = () => {
-    router.push('/search')
+    window.location.assign('/')
   }
 
   const selectedModelId = selectedModel ? createModelId(selectedModel) : ''
 
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center justify-between bg-background px-4">
-      <Link
-        href="/"
-        aria-label="Fremtidspartiet, til forsiden"
-        className="flex items-center gap-2.5 rounded-md text-lg font-semibold tracking-tight transition-opacity duration-200 ease-out hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
-      >
-        <IconLogo className="size-6" />
-        <span className="hidden md:inline">Fremtidspartiet</span>
-      </Link>
+      {/* The sidebar button sits in the top left corner (ChatArtifactContainer),
+          so the brand starts to the right of it. With the sidebar open on
+          desktop the sidebar shows the brand instead. */}
+      {sidebarOpen && !isMobile ? (
+        <div />
+      ) : (
+        <HomeLink
+          aria-label="Fremtidspartiet, til forsiden"
+          className="ml-10 flex items-center gap-2.5 text-lg font-semibold tracking-tight transition-opacity duration-200 ease-out hover:opacity-70"
+        >
+          <IconLogo className="size-6" />
+          <span className="hidden md:inline">Fremtidspartiet</span>
+        </HomeLink>
+      )}
 
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
@@ -120,6 +127,7 @@ export function ChatHeader({
           size="icon"
           className="rounded-full"
           onClick={handleNewChat}
+          aria-label="Ny samtale"
         >
           <MessageCirclePlus size={16} />
         </Button>

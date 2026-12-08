@@ -1,9 +1,11 @@
 import { emptyPromises, ideas, openQuestions } from '@/lib/front-page/content'
 import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { PublicQuestion } from './empty-screen'
 
-type Ask = (question: string) => void
+/** Starts a chat with this text as the first message */
+type Ask = (message: string) => void
 
 function SectionHeading({
   id,
@@ -16,7 +18,7 @@ function SectionHeading({
 }) {
   return (
     <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-      <h2 id={id} className="text-2xl font-medium tracking-tight md:text-3xl">
+      <h2 id={id} className="text-xl font-medium tracking-tight md:text-2xl">
         {title}
       </h2>
       {note && <p className="text-sm text-muted-foreground">{note}</p>}
@@ -24,7 +26,7 @@ function SectionHeading({
   )
 }
 
-/** A question as a pill. Picking it puts the question in the chat field. */
+/** A question as a pill. Picking it asks Veiviseren straight away. */
 function QuestionPill({ question, onAsk }: { question: string; onAsk: Ask }) {
   return (
     <button
@@ -57,7 +59,7 @@ function AppPreview() {
         <figcaption className="grid gap-2">
           <h2
             id="direkte-demokrati"
-            className="text-2xl font-medium tracking-tight md:text-3xl"
+            className="text-balance text-2xl font-medium leading-tight tracking-tight md:text-4xl"
           >
             Hvorfor lar vi fortsatt noen snakke for oss?
           </h2>
@@ -92,7 +94,8 @@ function AppPreview() {
 
 /**
  * The start page below the chat: what Fremtidspartiet thinks about, as
- * things to ask Veiviseren. Shown only before the first message.
+ * ways into a conversation with Veiviseren. Shown only before the first
+ * message.
  */
 export function FrontPage({
   onAsk,
@@ -132,7 +135,7 @@ export function FrontPage({
                 ))}
                 <button
                   type="button"
-                  onClick={() => onAsk(idea.question)}
+                  onClick={() => onAsk(idea.prompt)}
                   className="group mt-2 inline-flex h-11 items-center gap-2 justify-self-start rounded-full bg-foreground px-5 text-sm font-medium text-background transition-opacity duration-200 ease-out hover:opacity-85 active:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   {idea.ask}
@@ -196,9 +199,17 @@ export function FrontPage({
         </ol>
       </section>
 
-      <footer className="border-t pt-8 text-sm text-muted-foreground">
-        Fremtidspartiet er ikke et registrert politisk parti. Det er et
-        spekulativt prosjekt om politikk, teknologi og fremtid.
+      <footer className="flex flex-wrap justify-between gap-x-10 gap-y-3 border-t pt-8 text-sm text-muted-foreground">
+        <p>
+          Fremtidspartiet er ikke et registrert politisk parti. Det er et
+          spekulativt prosjekt om politikk, teknologi og fremtid.
+        </p>
+        <Link
+          href="/manifest"
+          className="font-medium text-foreground underline-offset-4 transition-colors duration-200 ease-out hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+        >
+          Les manifestet
+        </Link>
       </footer>
     </div>
   )

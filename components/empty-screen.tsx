@@ -18,10 +18,11 @@ export function EmptyScreen({
           <button
             type="button"
             name={example.message}
+            title={example.heading}
             onClick={() => submitMessage(example.message)}
             className="h-10 rounded-full border px-3.5 text-sm font-medium text-muted-foreground transition-colors duration-200 ease-out hover:border-foreground/40 hover:text-foreground active:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
           >
-            {example.heading}
+            {example.chip}
           </button>
         </li>
       ))}

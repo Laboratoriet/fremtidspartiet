@@ -18,6 +18,7 @@ import { ALL_CHATS_KEY } from '@/lib/redis/keys'
 import { reviewQuestion, stillFitsFeed } from '@/lib/feed/review'
 import {
   addToFeed,
+  confirmFeedEntry,
   FEED_ENTRIES_KEY,
   getFeedEntry,
   isReviewed,
@@ -197,7 +198,9 @@ export async function recheckFeed(): Promise<{ checked: number; removed: number 
     const entry = await getFeedEntry(id)
     if (!entry) continue
     checked++
-    if (!(await stillFitsFeed(entry.question))) {
+    if (await stillFitsFeed(entry.question)) {
+      await confirmFeedEntry(id)
+    } else {
       await removeFromFeed(id)
       removed++
     }

@@ -68,7 +68,6 @@ export function Chat({
     handleSubmit,
     status,
     setMessages,
-    setInput,
     stop,
     append,
     data,
@@ -121,18 +120,6 @@ export function Chat({
   useEffect(() => {
     if (frontPage && messages.length > 0) window.scrollTo(0, 0)
   }, [frontPage, messages.length])
-
-  // Picking something on the start page puts its question in the chat field
-  const askFromFrontPage = (question: string) => {
-    setInput(question)
-    const reduceMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
-    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
-    document
-      .querySelector<HTMLTextAreaElement>('textarea[name="input"]')
-      ?.focus({ preventScroll: true })
-  }
 
   // Convert messages array to sections array
   const sections = useMemo<ChatSection[]>(() => {
@@ -327,7 +314,7 @@ export function Chat({
       </div>
       {showFrontPage && (
         <FrontPage
-          onAsk={askFromFrontPage}
+          onAsk={onQuerySelect}
           publicQuestions={publicQuestions}
         />
       )}

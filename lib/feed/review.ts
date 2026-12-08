@@ -3,10 +3,15 @@ import { z } from 'zod'
 import { getModel } from '@/lib/utils/registry'
 import {
   addToFeed,
+  confirmFeedEntry,
+  currentRulesApplied,
   isDuplicateQuestion,
   isFeedEnabled,
   isReviewed,
-  markReviewed
+  listOutdatedEntries,
+  markCurrentRulesApplied,
+  markReviewed,
+  removeFromFeed
 } from './store'
 
 /**
@@ -158,6 +163,28 @@ export async function reviewQuestion(
  */
 export async function stillFitsFeed(question: string): Promise<boolean> {
   return verdictProblem(await classify(question)) === null
+}
+
+/**
+ * After the rules change (FEED_RULES_VERSION), go through the questions that
+ * were approved under the old ones: keep those that still pass, take down the
+ * rest. Runs in the background from the start page until done. Never throws.
+ */
+export async function recheckOutdatedEntries(): Promise<void> {
+  try {
+    if (!isFeedEnabled() || (await currentRulesApplied())) return
+    for (const entry of await listOutdatedEntries()) {
+      if (await stillFitsFeed(entry.question)) {
+        await confirmFeedEntry(entry.chatId)
+      } else {
+        await removeFromFeed(entry.chatId)
+        console.log(`feed: ${entry.chatId} taken down under new rules`)
+      }
+    }
+    await markCurrentRulesApplied()
+  } catch (error) {
+    console.error('feed recheck failed:', error)
+  }
 }
 
 /** Fire-and-forget wrapper for the request path. Never throws. */

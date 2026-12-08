@@ -1,10 +1,9 @@
 import { Model } from '@/lib/types/models'
-import { getBaseUrl } from '@/lib/utils/url'
+import publicModelsData from '@/public/config/models.json'
 import defaultModelsData from './default-models.json'
 
-const defaultModels: { models: Model[] } = defaultModelsData as {
-  models: Model[]
-}
+const defaultModels = defaultModelsData as { models: Model[] }
+const publicModels = publicModelsData as { models: Model[] }
 
 export function validateModel(model: any): model is Model {
   return (
@@ -23,64 +22,14 @@ export function validateModel(model: any): model is Model {
   )
 }
 
+// The three user-facing modes. Read straight from the file that is also served
+// at /config/models.json, so the server never has to make a request to itself.
 export async function getModels(): Promise<Model[]> {
-  try {
-    // Get the base URL using the centralized utility function
-    const baseUrlObj = await getBaseUrl()
-
-    // Construct the models.json URL
-    const modelUrl = new URL('/config/models.json', baseUrlObj)
-    console.log('Attempting to fetch models from:', modelUrl.toString())
-
-    try {
-      const response = await fetch(modelUrl, {
-        cache: 'no-store',
-        headers: {
-          Accept: 'application/json'
-        }
-      })
-
-      if (!response.ok) {
-        console.warn(
-          `HTTP error when fetching models: ${response.status} ${response.statusText}`
-        )
-        throw new Error(`HTTP error! status: ${response.status}`)
-      }
-
-      const text = await response.text()
-
-      // Check if the response starts with HTML doctype
-      if (text.trim().toLowerCase().startsWith('<!doctype')) {
-        console.warn('Received HTML instead of JSON when fetching models')
-        throw new Error('Received HTML instead of JSON')
-      }
-
-      const config = JSON.parse(text)
-      if (Array.isArray(config.models) && config.models.every(validateModel)) {
-        console.log('Successfully loaded models from URL')
-        return config.models
-      }
-    } catch (error: any) {
-      // Fallback to default models if fetch fails
-      console.warn(
-        'Fetch failed, falling back to default models:',
-        error.message || 'Unknown error'
-      )
-
-      if (
-        Array.isArray(defaultModels.models) &&
-        defaultModels.models.every(validateModel)
-      ) {
-        console.log('Successfully loaded default models')
-        return defaultModels.models
-      }
+  for (const source of [publicModels, defaultModels]) {
+    if (Array.isArray(source.models) && source.models.every(validateModel)) {
+      return source.models
     }
-  } catch (error) {
-    console.warn('Failed to load models:', error)
   }
-
-  // Last resort: return empty array
-  console.warn('All attempts to load models failed, returning empty array')
+  console.warn('No valid model list found, returning empty array')
   return []
 }
-

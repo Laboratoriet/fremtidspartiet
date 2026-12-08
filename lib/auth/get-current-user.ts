@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
+import { supabaseAuthEnabled } from './supabase-enabled'
 import { cookies } from 'next/headers'
 import {
   anonymousUserId,
@@ -8,11 +9,8 @@ import {
 } from './visitor'
 
 export async function getCurrentUser() {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-
-  if (!supabaseUrl || !supabaseAnonKey) {
-    return null // Supabase is not configured
+  if (!supabaseAuthEnabled) {
+    return null
   }
 
   const supabase = await createClient()

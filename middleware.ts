@@ -4,6 +4,7 @@ import {
   VISITOR_COOKIE,
   VISITOR_COOKIE_MAX_AGE
 } from '@/lib/auth/visitor'
+import { supabaseAuthEnabled } from '@/lib/auth/supabase-enabled'
 import { updateSession } from '@/lib/supabase/middleware'
 import { type NextRequest, NextResponse } from 'next/server'
 
@@ -33,10 +34,7 @@ export async function middleware(request: NextRequest) {
   let response: NextResponse
 
   // Handle Supabase session if configured
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-
-  if (supabaseUrl && supabaseAnonKey) {
+  if (supabaseAuthEnabled) {
     response = await updateSession(request)
   } else {
     // If Supabase is not configured, just pass the request through

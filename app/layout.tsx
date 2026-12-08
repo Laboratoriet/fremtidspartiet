@@ -4,6 +4,7 @@ import Header from '@/components/header'
 import { ThemeProvider } from '@/components/theme-provider'
 import { SidebarProvider } from '@/components/ui/sidebar'
 import { Toaster } from '@/components/ui/sonner'
+import { supabaseAuthEnabled } from '@/lib/auth/supabase-enabled'
 import { createClient } from '@/lib/supabase/server'
 import { cn } from '@/lib/utils'
 import { Analytics } from '@vercel/analytics/next'
@@ -21,7 +22,7 @@ const description =
   'En digital samtaleplattform der AI møter demokrati.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://fremtidspartiet.vercel.app'),
+  metadataBase: new URL('https://www.fremtidspartiet.no'),
   title,
   description,
   openGraph: {
@@ -31,17 +32,18 @@ export const metadata: Metadata = {
   twitter: {
     title,
     description,
-    card: 'summary_large_image',
-    creator: '@miiura'
+    card: 'summary_large_image'
   }
 }
 
 export const viewport: Viewport = {
   width: 'device-width',
-  initialScale: 1,
-  minimumScale: 1,
-  maximumScale: 1
+  initialScale: 1
 }
+
+// Pages answer in well under a second. The cap keeps a stuck invocation from
+// running (and being billed) for the platform default of 300 seconds.
+export const maxDuration = 30
 
 export default async function RootLayout({
   children
@@ -49,10 +51,7 @@ export default async function RootLayout({
   children: React.ReactNode
 }>) {
   let user = null
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-
-  if (supabaseUrl && supabaseAnonKey) {
+  if (supabaseAuthEnabled) {
     const supabase = await createClient()
     const {
       data: { user: supabaseUser }
@@ -61,7 +60,7 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="nb" suppressHydrationWarning>
       <body
         className={cn(
           'min-h-screen flex flex-col font-sans antialiased',

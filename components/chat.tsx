@@ -257,7 +257,10 @@ export function Chat({
   }
 
   return (
-    <div className="flex flex-col h-full">
+    // h-dvh, not h-full: no ancestor has a fixed height (body is min-h-screen so
+    // /manifest can scroll), and without one the message list grows past the
+    // viewport, the page scrolls, and the header and send row end up off-screen
+    <div className="flex flex-col h-dvh">
       <ChatHeader
         models={models || []}
         selectedModel={selectedModel}
@@ -266,7 +269,7 @@ export function Chat({
       />
       <div
         className={cn(
-          'flex-1 overflow-hidden',
+          'flex-1 min-h-0 overflow-hidden',
           messages.length > 0 ? '' : 'flex'
         )}
       >

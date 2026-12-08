@@ -15,9 +15,10 @@ import { cookies, headers } from 'next/headers'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { ALL_CHATS_KEY } from '@/lib/redis/keys'
-import { reviewQuestion } from '@/lib/feed/review'
+import { reviewQuestion, stillFitsFeed } from '@/lib/feed/review'
 import {
   addToFeed,
+  FEED_ENTRIES_KEY,
   getFeedEntry,
   isReviewed,
   removeFromFeed,
@@ -179,6 +180,35 @@ export async function backfillFeed(limit = 100): Promise<{ reviewed: number; pub
   }
   revalidatePath('/')
   return { reviewed, published }
+}
+
+/**
+ * Re-check every question on the front page against the current review
+ * rules and take down the ones that no longer pass. Run after tightening
+ * the classifier. A removed question can be put back from its chat page.
+ */
+export async function recheckFeed(): Promise<{ checked: number; removed: number }> {
+  await requireAdmin()
+  const redis = await getRedisClient()
+  const ids = await redis.zrange(FEED_ENTRIES_KEY, 0, -1)
+  let checked = 0
+  let removed = 0
+  for (const id of ids) {
+    const entry = await getFeedEntry(id)
+    if (!entry) continue
+    checked++
+    if (!(await stillFitsFeed(entry.question))) {
+      await removeFromFeed(id)
+      removed++
+    }
+  }
+  revalidatePath('/')
+  return { checked, removed }
+}
+
+export async function recheckFeedAndRedirect() {
+  const { checked, removed } = await recheckFeed()
+  redirect(`/admin?rechecked=${removed}of${checked}`)
 }
 
 export async function backfillFeedAndRedirect() {

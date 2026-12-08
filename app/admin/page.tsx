@@ -1,5 +1,6 @@
 import {
   backfillFeedAndRedirect,
+  recheckFeedAndRedirect,
   listAllChats,
   logoutAdmin,
   reindexAllChatsAndRedirect
@@ -24,11 +25,17 @@ function countTurns(chat: Chat) {
 }
 
 export default async function AdminPage(props: {
-  searchParams: Promise<{ page?: string; reindexed?: string; feed?: string }>
+  searchParams: Promise<{
+    page?: string
+    reindexed?: string
+    feed?: string
+    rechecked?: string
+  }>
 }) {
   await requireAdmin()
-  const { page: pageParam, reindexed, feed } = await props.searchParams
+  const { page: pageParam, reindexed, feed, rechecked } = await props.searchParams
   const feedResult = feed?.match(/^(\d+)of(\d+)$/)
+  const recheckResult = rechecked?.match(/^(\d+)of(\d+)$/)
   const page = Math.max(0, Number(pageParam) || 0)
   const { chats, total, pageCount } = await listAllChats(page)
 
@@ -47,6 +54,11 @@ export default async function AdminPage(props: {
               Fyll forsiden
             </Button>
           </form>
+          <form action={recheckFeedAndRedirect}>
+            <Button type="submit" variant="outline" size="sm">
+              Sjekk forsiden på nytt
+            </Button>
+          </form>
           <form action={reindexAllChatsAndRedirect}>
             <Button type="submit" variant="outline" size="sm">
               Reindekser
@@ -63,6 +75,11 @@ export default async function AdminPage(props: {
       {reindexed && (
         <p className="rounded-md border bg-muted/40 px-3 py-2 text-sm">
           Reindeksering ferdig: {reindexed} samtaler i indeksen.
+        </p>
+      )}
+      {recheckResult && (
+        <p className="rounded-md border bg-muted/40 px-3 py-2 text-sm">
+          Forsiden sjekket på nytt: {recheckResult[1]} av {recheckResult[2]} spørsmål tatt ned.
         </p>
       )}
       {feedResult && (

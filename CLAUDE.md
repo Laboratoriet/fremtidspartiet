@@ -26,6 +26,7 @@ AI chat for www.fremtidspartiet.no. Fork of Morphic (miurla/morphic), Next.js 15
 - Server actions (`clearChats`, `deleteChat`) resolve the caller's identity themselves; never trust an id passed from the client.
 
 ## Admin view (/admin, 2026-09-18)
+- Supabase lookups are off unless `ENABLE_SUPABASE_AUTH=true` (`lib/auth/supabase-enabled.ts`, 2026-12-08).
 - **Supabase auth is dead**: the project behind `NEXT_PUBLIC_SUPABASE_URL` no longer exists (NXDOMAIN), so `/auth/*` login and sign-up cannot work. Don't build on `getCurrentUser()` returning a user.
 - `/admin` is gated by `ADMIN_PASSWORD` + a signed httpOnly cookie (`lib/auth/admin.ts`, secret `ADMIN_SESSION_SECRET`). Both must be set in Vercel too, or the page says it's unconfigured.
 - Lists every chat from the global index `chats:all` (`lib/redis/keys.ts`), maintained by `saveChat`/`deleteChat`/`clearChats`. Press «Reindekser» once after deploying to pull in older chats, including the legacy shared history (label «Gammel delt historikk»).
@@ -35,10 +36,14 @@ AI chat for www.fremtidspartiet.no. Fork of Morphic (miurla/morphic), Next.js 15
 ## Public feed «Andre har spurt» (2026-09-22)
 - Shows the first question of recent chats on the empty screen, questions only, never answers. Data in `lib/feed/store.ts` (`feed:entries` zset + `feed:q:<chatId>` hashes, `feed:seen` for dedupe, `feed:reviewed` so each chat is reviewed once).
 - Review pipeline in `lib/feed/review.ts`, cheapest first: shape → duplicate → contact-detail regex → OpenAI moderation → gpt-4o-mini classifier (private persons, sensitive topics, junk; public figures allowed). Triggered with `after()` in `handle-stream-finish.ts` for every new chat, so it never delays the answer.
+- The list is Norwegian and about society or the project (2026-12-08): the classifier (gpt-4.1-mini) returns `language` and `topic` as fixed choices and `verdictProblem()` in `review.ts` enforces them in code. Don't fold them back into the yes/no prompt; that was unreliable in both directions. Admin «Sjekk forsiden på nytt» re-runs the current rules over what is already shown and takes down what fails (run it after changing the rules).
 - Held for `PUBLIC_FEED_DELAY_MINUTES` (default 10) before showing; `.env.local` sets 0 so tests see results at once. `ENABLE_PUBLIC_FEED=false` hides the feed and stops reviewing.
 - Notice under the input on the empty state tells users questions may be shown anonymously. Deleting a chat removes its question.
 - Admin: «Fyll forsiden» reviews the newest 100 unreviewed chats (run once after deploy); the transcript page shows feed status with «Legg på forsiden» (skips review) and «Fjern fra forsiden».
 - Tests: `node scripts/feed-smoke.mjs`, `ADMIN_PASSWORD=… python3 scripts/admin-feed-test.py`.
+
+## Layout
+- The chat root (`components/chat.tsx`) is `h-dvh` and only the message list scrolls. No ancestor has a fixed height (body is `min-h-screen` so `/manifest` can scroll); with `h-full` the page grew past the viewport after the first message and the header and send row scrolled away.
 
 ## Rules
 - Direkte (mode key `kort`) is the default and must stay short (2–4 sentences). Check with the smoke script after any prompt change.

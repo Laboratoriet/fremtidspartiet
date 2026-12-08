@@ -15,7 +15,7 @@ import { cookies, headers } from 'next/headers'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { ALL_CHATS_KEY } from '@/lib/redis/keys'
-import { reviewQuestion, stillFitsFeed } from '@/lib/feed/review'
+import { recheckQuestion, reviewQuestion } from '@/lib/feed/review'
 import {
   addToFeed,
   confirmFeedEntry,
@@ -198,8 +198,9 @@ export async function recheckFeed(): Promise<{ checked: number; removed: number 
     const entry = await getFeedEntry(id)
     if (!entry) continue
     checked++
-    if (await stillFitsFeed(entry.question)) {
-      await confirmFeedEntry(id)
+    const text = await recheckQuestion(entry.question)
+    if (text) {
+      await confirmFeedEntry(id, text)
     } else {
       await removeFromFeed(id)
       removed++

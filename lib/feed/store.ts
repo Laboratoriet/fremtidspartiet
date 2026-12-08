@@ -26,8 +26,9 @@ const FEED_MAX_ENTRIES = 200
  * and re-checked in the background (see recheckOutdatedEntries).
  *   1  harmless questions on any topic, any language
  *   2  Norwegian, Swedish or Danish, about society or the project (2026-12-08)
+ *   3  also understandable language; obvious typos are corrected (2026-12-08)
  */
-export const FEED_RULES_VERSION = 2
+export const FEED_RULES_VERSION = 3
 
 export type FeedQuestion = {
   chatId: string
@@ -155,10 +156,13 @@ export async function listOutdatedEntries(): Promise<FeedQuestion[]> {
   )
 }
 
-/** Mark a question as approved under the current rules. */
-export async function confirmFeedEntry(chatId: string): Promise<void> {
+/** Mark a question as approved under the current rules, with the text to show. */
+export async function confirmFeedEntry(
+  chatId: string,
+  question: string
+): Promise<void> {
   const redis = await getRedisClient()
-  await redis.hmset(entryKey(chatId), { rules: FEED_RULES_VERSION })
+  await redis.hmset(entryKey(chatId), { question, rules: FEED_RULES_VERSION })
 }
 
 /** True once every question has been re-checked against the current rules. */

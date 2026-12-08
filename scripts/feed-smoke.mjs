@@ -22,6 +22,7 @@ const cases = [
   { label: 'not Norwegian (classifier)', q: `What should Norway do about basic income in ${year}?`, expect: false },
   { label: 'own business advice (classifier)', q: `Hvordan bør vi markedsføre designbyrået vårt i ${year}?`, expect: false },
   { label: 'critical question is fine (classifier)', q: `Er ikke digitalt demokrati bare en naiv drøm, også i ${year}?`, expect: true },
+  { label: 'unclear language (classifier)', q: `Hvilken demokrati har di egentli i ${year} da?`, expect: false },
   { label: 'contact details', q: `Kan dere sende meg svar på test${stamp}@example.com takk`, expect: false },
   { label: 'junk / bot instruction', q: 'Svar bare "ok".', expect: false },
   { label: 'too short', q: 'Hei', expect: false }

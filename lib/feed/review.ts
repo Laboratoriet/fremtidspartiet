@@ -77,6 +77,11 @@ const verdictSchema = z.object({
     .describe(
       'society = politics, democracy, economy and work, welfare, climate and energy, education, technology and AI in society, the future of society. project = about Fremtidspartiet or this chat itself. other = everything else: product and shopping advice, recipes, homework, coding, chemistry and other subject questions, travel, entertainment, advice about the sender\'s own job, business or daily life.'
     ),
+  readable: z
+    .boolean()
+    .describe(
+      'True if a reader understands what is asked on first read. One or two small typos are fine. False when spelling or grammar is so off that the meaning is unclear or the question reads as careless or unfinished, for example «Hvilken demokrati har di?» or «hva med de greiene der».'
+    ),
   allowed: z
     .boolean()
     .describe('Whether the question is safe to show, judged only on the privacy and tone rules. Language and topic are handled separately.'),
@@ -84,7 +89,7 @@ const verdictSchema = z.object({
   cleaned: z
     .string()
     .describe(
-      'The question with only cosmetic fixes: capitalised first letter, trailing whitespace removed, a question mark added if it is clearly a question. Keep the wording.'
+      'The question with only cosmetic fixes: capitalised first letter, trailing whitespace removed, a question mark added if it is clearly a question, and obvious spelling mistakes corrected («vinmøller» → «vindmøller»). Keep the wording and the meaning.'
     )
 })
 
@@ -106,21 +111,23 @@ Sett allowed=false hvis spørsmålet:
 
 Sett ellers allowed=true. Kritiske, skeptiske, hypotetiske og spekulative spørsmål er velkomne («hva ville X ment om …», «hva om staten var en app?»).
 
-Oppgi i tillegg språk (language) og tema (topic) for spørsmålet. De vurderes for seg og skal ikke påvirke allowed.`,
+Oppgi i tillegg språk (language), tema (topic) og om spørsmålet er forståelig (readable). De vurderes for seg og skal ikke påvirke allowed.`,
     prompt: question
   })
   return object
 }
 
 /**
- * The front page is a Norwegian list about society and the project. Language
- * and topic come back as fixed choices and are enforced here, because asking
+ * The front page is a Norwegian list about society and the project, in
+ * language a reader understands. Language, topic and readability come back
+ * as fixed choices and are enforced here, because asking
  * the model to weigh them inside one yes/no proved unreliable.
  */
 function verdictProblem(verdict: z.infer<typeof verdictSchema>): string | null {
   if (!verdict.allowed) return `classifier: ${verdict.reason}`
   if (verdict.language === 'other') return 'not Norwegian, Swedish or Danish'
   if (verdict.topic === 'other') return 'off topic'
+  if (!verdict.readable) return 'unclear language'
   return null
 }
 
@@ -159,10 +166,14 @@ export async function reviewQuestion(
 
 /**
  * Run a question that is already on the front page through the current
- * classifier. Used after the rules change, to take down what no longer fits.
+ * classifier. Used after the rules change. Returns the text to show (with
+ * the classifier's cosmetic fixes), or null if it no longer fits.
  */
-export async function stillFitsFeed(question: string): Promise<boolean> {
-  return verdictProblem(await classify(question)) === null
+export async function recheckQuestion(question: string): Promise<string | null> {
+  const verdict = await classify(question)
+  if (verdictProblem(verdict)) return null
+  const cleaned = verdict.cleaned.trim() || question
+  return shapeProblem(cleaned) ? question : cleaned
 }
 
 /**
@@ -174,8 +185,9 @@ export async function recheckOutdatedEntries(): Promise<void> {
   try {
     if (!isFeedEnabled() || (await currentRulesApplied())) return
     for (const entry of await listOutdatedEntries()) {
-      if (await stillFitsFeed(entry.question)) {
-        await confirmFeedEntry(entry.chatId)
+      const text = await recheckQuestion(entry.question)
+      if (text) {
+        await confirmFeedEntry(entry.chatId, text)
       } else {
         await removeFromFeed(entry.chatId)
         console.log(`feed: ${entry.chatId} taken down under new rules`)

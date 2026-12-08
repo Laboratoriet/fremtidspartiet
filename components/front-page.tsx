@@ -1,8 +1,5 @@
-import {
-  emptyPromises,
-  ideas,
-  openQuestions
-} from '@/lib/front-page/content'
+import { emptyPromises, ideas, openQuestions } from '@/lib/front-page/content'
+import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import { PublicQuestion } from './empty-screen'
 
@@ -65,10 +62,9 @@ function AppPreview() {
             Hvorfor lar vi fortsatt noen snakke for oss?
           </h2>
           <p className="max-w-prose text-muted-foreground">
-            Vi har BankID og leverer skattemeldingen på mobilen. En prototype
-            på direkte demokrati: folk med kunnskap legger fram forslagene, du
-            stemmer over hver sak. Sakene er eksempler og stemmene er
-            oppdiktet.
+            Vi har BankID og leverer skattemeldingen på mobilen. En prototype på
+            direkte demokrati: folk med kunnskap legger fram forslagene, du
+            stemmer over hver sak. Sakene er eksempler og stemmene er oppdiktet.
           </p>
         </figcaption>
       </figure>
@@ -110,33 +106,43 @@ export function FrontPage({
       <AppPreview />
 
       <section aria-labelledby="ideer">
-        <SectionHeading
-          id="ideer"
-          title="Ideer"
-          note="Velg en idé for å spørre Veiviseren"
-        />
-        <ul className="grid gap-x-10 gap-y-6 md:grid-cols-2">
+        <SectionHeading id="ideer" title="Ideer" />
+        <ul className="grid gap-12 md:gap-16">
           {ideas.map(idea => (
-            <li key={idea.title}>
-              <button
-                type="button"
-                onClick={() => onAsk(idea.question)}
-                className="group grid w-full grid-cols-[6rem_1fr] items-center gap-5 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-4 focus-visible:ring-offset-background md:grid-cols-[11.5rem_1fr] md:gap-8"
-              >
-                <span
-                  aria-hidden="true"
-                  style={{ backgroundImage: `var(--field-${idea.field})` }}
-                  className="aspect-square rounded-lg transition-transform duration-300 ease-out group-hover:scale-[1.03] group-active:scale-100 motion-reduce:transition-none"
-                />
-                <span className="grid gap-2">
-                  <span className="text-xl font-medium leading-snug tracking-tight underline-offset-4 group-hover:underline md:text-2xl">
-                    {idea.title}
-                  </span>
-                  <span className="line-clamp-3 text-sm text-muted-foreground md:text-base">
-                    {idea.text}
-                  </span>
-                </span>
-              </button>
+            <li
+              key={idea.title}
+              className="grid items-center gap-6 md:grid-cols-[2fr_3fr] md:gap-16"
+            >
+              <div
+                aria-hidden="true"
+                style={{ backgroundImage: `var(--field-${idea.field})` }}
+                className="aspect-video rounded-xl md:aspect-[4/3]"
+              />
+              <div className="grid max-w-prose gap-4">
+                <h3 className="text-balance text-2xl font-medium leading-tight tracking-tight md:text-4xl">
+                  {idea.title}
+                </h3>
+                {idea.text.map(paragraph => (
+                  <p
+                    key={paragraph}
+                    className="text-muted-foreground md:text-lg"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => onAsk(idea.question)}
+                  className="group mt-2 inline-flex h-11 items-center gap-2 justify-self-start rounded-full bg-foreground px-5 text-sm font-medium text-background transition-opacity duration-200 ease-out hover:opacity-85 active:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  {idea.ask}
+                  <ArrowRight
+                    size={16}
+                    aria-hidden="true"
+                    className="transition-transform duration-200 ease-out group-hover:translate-x-0.5 motion-reduce:transition-none"
+                  />
+                </button>
+              </div>
             </li>
           ))}
         </ul>

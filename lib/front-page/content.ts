@@ -5,34 +5,53 @@
 
 export type Idea = {
   title: string
-  text: string
+  /** Paragraphs that expand on the title */
+  text: string[]
+  /** Label on the link that hands the question to Veiviseren */
+  ask: string
   question: string
-  /** Colour field shown as the thumbnail; the variables live in globals.css */
+  /** Colour field shown beside the text; the variables live in globals.css */
   field: 'violet' | 'teal' | 'dusk' | 'blue'
 }
 
 export const ideas: Idea[] = [
   {
     title: 'Maskinene kom. Hvem får overskuddet?',
-    text: 'I 2019 spurte vi hva som skjer når maskinene tar jobbene. Nå skriver, tegner og programmerer de. Skal maskineierne sitte igjen med alt, eller skal overskuddet deles, for eksempel som borgerlønn?',
+    text: [
+      'I 2019 spurte vi hva som skjer når maskinene tar jobbene. Den gangen var det et tankeeksperiment. Nå skriver, tegner og programmerer de.',
+      'Spørsmålene er de samme. Skal vi finne på jobber? Skal maskineierne sitte igjen med all profitten? Eller skal overskuddet deles, for eksempel som borgerlønn?'
+    ],
+    ask: 'Spør Veiviseren om borgerlønn',
     question: 'Hvem får overskuddet når maskinene gjør jobben?',
     field: 'violet'
   },
   {
     title: 'Trenger vi egentlig én støvsuger hver?',
-    text: 'Utstyrssentraler der du låner verktøy slik du låner bøker på biblioteket, i borettslag og nabolag. Så slipper du å kjøpe en ny drill for å henge opp den ene hylla.',
+    text: [
+      'Noen ting er det kjekt å eie. Andre bruker man så sjelden at hovedfunksjonen blir å ta opp plass på roterommet.',
+      'Vi ønsker oss et delesamfunn: utstyrssentraler der du låner verktøy slik du låner bøker på biblioteket, og små utstyrssentraler i borettslag og nabolag. Så slipper du å kjøpe en ny drill for å henge opp den ene hylla.'
+    ],
+    ask: 'Spør Veiviseren om delesamfunnet',
     question: 'Hvordan kunne et delesamfunn fungere i Norge?',
     field: 'teal'
   },
   {
     title: 'Sola vil fortsatt skinne når olja blir borte',
-    text: 'Satser vi hardt på sol, vind, vann og jordvarme nå, kan vi fase ut olje og gass mens vi fortsatt har råd til å velge tempoet selv.',
+    text: [
+      'Oljen tar slutt, før eller siden. Det må kommende generasjoner håndtere.',
+      'Vi kan gjøre det enklere for dem ved å satse hardt på sol, vind, vann og jordvarme nå, og fase ut olje og gass mens vi fortsatt har råd til å velge tempoet selv.'
+    ],
+    ask: 'Spør Veiviseren om livet etter olja',
     question: 'Hva skal Norge leve av etter oljen?',
     field: 'dusk'
   },
   {
     title: 'Statsråder som kan faget sitt',
-    text: 'Forskning foran synsing. Ekspertene lager løsningene, vi stemmer over dem. Vi kalte det et demokratisk teknokrati i 2019, og spørsmålet står fortsatt.',
+    text: [
+      'Forskning foran synsing. Folk med kunnskap lager løsningene, og vi stemmer over dem.',
+      'I 2019 kalte vi det et demokratisk teknokrati. Spørsmålet står fortsatt: hvor mye skal ekspertene bestemme, og hvor mye skal vi?'
+    ],
+    ask: 'Spør Veiviseren om ekspertstyre',
     question: 'Er ekspertstyre forenlig med demokrati?',
     field: 'blue'
   }

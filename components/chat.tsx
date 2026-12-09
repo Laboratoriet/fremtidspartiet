@@ -31,6 +31,7 @@ export function Chat({
   models,
   user,
   publicQuestions,
+  openQuestions,
   frontPage = false
 }: {
   id: string
@@ -39,6 +40,8 @@ export function Chat({
   models?: Model[]
   user: User | null
   publicQuestions?: PublicQuestion[]
+  /** The project's own questions to show on the start page */
+  openQuestions?: string[]
   /** Show the start page content below the empty chat */
   frontPage?: boolean
 }) {
@@ -56,7 +59,8 @@ export function Chat({
     const savedModelId = getCookie('selectedModelId')
     const known = models.some(m => createModelId(m) === savedModelId)
     // A cookie from an earlier model list falls back to the default
-    const modelId = known && savedModelId ? savedModelId : createModelId(models[0])
+    const modelId =
+      known && savedModelId ? savedModelId : createModelId(models[0])
     if (!known) setCookie('selectedModelId', modelId)
     setSelectedModelId(modelId)
   }, [models])
@@ -306,6 +310,7 @@ export function Chat({
         <FrontPage
           onAsk={onQuerySelect}
           publicQuestions={publicQuestions}
+          openQuestions={openQuestions}
         />
       )}
     </div>

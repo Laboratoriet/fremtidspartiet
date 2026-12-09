@@ -5,6 +5,7 @@ import { listFeed } from '@/lib/feed/store'
 import { generateId } from 'ai'
 import { after } from 'next/server'
 import { Chat } from '../components/chat'
+import { openQuestions, pickSome } from '@/lib/front-page/content'
 
 export const dynamic = 'force-dynamic'
 
@@ -15,16 +16,19 @@ export default async function IndexPage() {
   const id = generateId()
   const models = await getModels()
   const user = await getCurrentUser()
-  const publicQuestions = (await listFeed(8)).map(({ question, createdAt }) => ({
-    question,
-    createdAt
-  }))
+  // A new selection on every load, so the page doesn't look the same twice:
+  // eight of the 16 newest questions from visitors, six of our own.
+  const publicQuestions = pickSome(await listFeed(16), 8).map(
+    ({ question, createdAt }) => ({ question, createdAt })
+  )
+  const openQuestionsShown = pickSome(openQuestions, 6)
   return (
     <Chat
       id={id}
       models={models}
       user={user}
       publicQuestions={publicQuestions}
+      openQuestions={openQuestionsShown}
       frontPage
     />
   )

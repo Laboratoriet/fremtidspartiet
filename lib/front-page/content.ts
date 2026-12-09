@@ -62,14 +62,47 @@ export const ideas: Idea[] = [
   }
 ]
 
+/**
+ * The pool for «Spørsmål vi ikke blir ferdige med». The start page shows a
+ * new handful on every load (`pickSome` in app/page.tsx), so add freely.
+ * Keep them short, concrete and answerable from more than one side.
+ */
 export const openQuestions: string[] = [
   'Kan en stat ha en psykolog?',
   'Hvorfor brukertester vi tannbørster, men ikke lover?',
   'Hva om vi byttet ut penger med timer, og alle fikk like mange?',
   'Hvem tar ansvar når en algoritme avgjør saken din?',
   'Vi eier staten. Oppfører vi oss som eiere?',
-  'Hva skal vi fylle livet med når vi ikke lenger må jobbe?'
+  'Hva skal vi fylle livet med når vi ikke lenger må jobbe?',
+  'Er dette et ekte parti?',
+  'Hvorfor har vi valg hvert fjerde år når vi har meninger hver dag?',
+  'Hva om lover hadde utløpsdato?',
+  'Hvem eier overskuddet når maskinene gjør jobben?',
+  'Bør cannabis selges på et statlig utsalg?',
+  'Hva om vi målte lykke like nøye som BNP?',
+  'Hvem snakker for dem som ikke er født ennå?',
+  'Hva om du fikk velge hva skattepengene dine gikk til?',
+  'Kan lobbyisme forbys?',
+  'Hva ville du gjort med én dag mindre jobb i uka?',
+  'Hvorfor er det lettere å bestille pizza enn å si meningen sin til kommunen?',
+  'Bør 16-åringer få stemme?',
+  'Hva om stortingsrepresentanter ble trukket ut, som meddommere?',
+  'Hva bør skolen slutte å lære bort?',
+  'Kan et land ha for mye penger?',
+  'Bør en statsråd kunne faget sitt?',
+  'Er vi reddere for terror enn vi har grunn til?',
+  'Hva om alle måtte lese loven før den ble vedtatt?'
 ]
+
+/** A random handful, in random order */
+export function pickSome<T>(items: T[], count: number): T[] {
+  const pool = [...items]
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[pool[i], pool[j]] = [pool[j], pool[i]]
+  }
+  return pool.slice(0, count)
+}
 
 /**
  * «Hvis vi stilte til valg»: ten things the project would promise if it ran.

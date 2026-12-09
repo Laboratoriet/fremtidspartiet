@@ -68,11 +68,11 @@ The `prompt` is the first message of the chat, written as if the visitor asked i
 
 ### 2. Open questions
 
-Single questions shown as pills under «Spørsmål vi ikke blir ferdige med». Max 70 characters, must make sense alone, must not have an obvious answer. Picking one sends it to Veiviseren as it stands.
+Single questions shown as pills under «Spørsmål vi ikke blir ferdige med». The page draws six at random from a pool of about 24 on every load, so the pool can grow: propose additions and name any you would retire. Max 70 characters, must make sense alone, must not have an obvious answer. Picking one sends it to Veiviseren as it stands, and Veiviseren answers it as a thought experiment (a concrete picture, a real example, where the project lands, one hard point), so a good question has something real to point at.
 
 ### 3. «Hvis vi stilte til valg» (earlier «10 tomme løfter»)
 
-The current ten are a first draft and need your best work. Each is one short line (max 60 characters). They are called empty because the party cannot keep them, and promises because someone should make them. A good one is specific enough to disagree with.
+Ten issues voters rank highest, each with what the project would promise, written as `Sak: løfte.` («Bolig: hjem å bo i, ikke å spekulere i.»). Max 70 characters a line. The current ten are a draft. A good one is specific enough to disagree with and follows from the project's values (long-term thinking, knowledge before opinion, technology as a tool, fair distribution, open democracy, community, help before punishment). When you propose a change, say which survey puts the issue among voters' top concerns. The same list is written into `lib/prompts/veiviseren.ts`; say so in your notes, so both are changed together.
 
 ### 4. Starter questions
 

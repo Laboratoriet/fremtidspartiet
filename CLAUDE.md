@@ -51,6 +51,9 @@ AI chat for www.fremtidspartiet.no. Fork of Morphic (miurla/morphic), Next.js 15
 - Look: near-monochrome, Schibsted Grotesk, theme follows the system. The only colour is the idea thumbnails: silk stills `public/images/felt-<field>.webp` (2026-12-09, rendered with the Alkemind gradient tool from the same palettes) over the `--field-*` gradients in `globals.css`, which show while the image loads.
 - App screenshots in `public/images/demokrati-app-*.jpg` come from the Figma Make prototype (`Projects/fremtidspartiet-app`), live at https://fremtidspartietapp.vercel.app since 2026-12-09. The cards and «Prøv prototypen» link there. It runs on a demo backend in the browser with real cases from the Storting and invented votes; retake the screenshots when its cases change.
 
+## Nora (2026-12-09)
+- `app/api/nora/route.ts` answers the chat guide inside the prototype (another origin, so CORS for `fremtidspartietapp.vercel.app`). One short neutral answer per question, nothing stored, Claude Haiku 5.5, limited per IP (`NORA_LIMITS`). She knows only the case's title and description and must not invent details or give voting advice.
+
 ## Positions (2026-12-09)
 - `lib/prompts/veiviseren.ts` has a section «Standpunkter prosjektet har tatt». Drug policy: positive to regulating cannabis and to decriminalisation; the line is that of Foreningen Tryggere Ruspolitikk (rusreform.no), with arguments from Apothek (apothek.no). The owner's instruction: answer in line with it as the project's own view, and name those sources only when the user asks where it comes from.
 - A position is stated first, then the strongest objection. Everything else stays ideas to explore.

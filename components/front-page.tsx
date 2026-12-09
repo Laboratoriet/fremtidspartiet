@@ -1,5 +1,5 @@
 import { emptyPromises, ideas, openQuestions } from '@/lib/front-page/content'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { PublicQuestion } from './empty-screen'
@@ -39,6 +39,12 @@ function QuestionPill({ question, onAsk }: { question: string; onAsk: Ask }) {
   )
 }
 
+const PROTOTYPE_URL = 'https://fremtidspartietapp.vercel.app'
+
+/** Classes for the two screenshot cards, which open the prototype */
+const previewCard =
+  'block overflow-hidden rounded-xl bg-muted transition-opacity duration-200 ease-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+
 function AppPreview() {
   return (
     <section
@@ -46,16 +52,22 @@ function AppPreview() {
       className="grid gap-x-6 gap-y-10 lg:grid-cols-[3fr_1fr]"
     >
       <figure className="grid content-start gap-4">
-        <div className="aspect-[4/3] overflow-hidden rounded-xl bg-muted px-6 pt-6 md:aspect-video md:px-16 md:pt-16">
+        <a
+          href={PROTOTYPE_URL}
+          target="_blank"
+          rel="noopener"
+          aria-label="Prøv prototypen Direkte demokrati (åpner i ny fane)"
+          className={`${previewCard} aspect-[4/3] px-6 pt-6 md:aspect-video md:px-16 md:pt-16`}
+        >
           <Image
             src="/images/demokrati-app-desktop.jpg"
-            alt="Prototypen Direkte demokrati: forslag som vindkraft til havs og psykisk helse, hvert med andel for og mot og en Stem-knapp"
+            alt="Prototypen Direkte demokrati: saker fra Stortinget, hver med andel for og mot og en Stem-knapp"
             width={1440}
             height={900}
             sizes="(min-width: 1024px) 70vw, 100vw"
             className="size-full rounded-t-xl object-cover object-left-top ring-1 ring-border"
           />
-        </div>
+        </a>
         <figcaption className="grid gap-2">
           <h2
             id="direkte-demokrati"
@@ -66,12 +78,33 @@ function AppPreview() {
           <p className="max-w-prose text-muted-foreground">
             Vi har BankID og leverer skattemeldingen på mobilen. En prototype på
             direkte demokrati: folk med kunnskap legger fram forslagene, du
-            stemmer over hver sak. Sakene er eksempler og stemmene er oppdiktet.
+            stemmer over hver sak. Sakene er hentet fra Stortinget, stemmene er
+            oppdiktet.
           </p>
+          <a
+            href={PROTOTYPE_URL}
+            target="_blank"
+            rel="noopener"
+            className="group inline-flex items-center gap-1.5 justify-self-start rounded-sm font-medium underline underline-offset-4 transition-opacity duration-200 ease-out hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            Prøv prototypen
+            <ArrowUpRight
+              size={16}
+              aria-hidden="true"
+              className="transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+            />
+            <span className="sr-only">(åpner i ny fane)</span>
+          </a>
         </figcaption>
       </figure>
       <figure className="grid content-start gap-4">
-        <div className="aspect-[4/3] overflow-hidden rounded-xl bg-muted px-16 pt-6 lg:aspect-[9/10] lg:px-10 lg:pt-10">
+        <a
+          href={PROTOTYPE_URL}
+          target="_blank"
+          rel="noopener"
+          aria-label="Prøv prototypen på mobil (åpner i ny fane)"
+          className={`${previewCard} aspect-[4/3] px-16 pt-6 lg:aspect-[9/10] lg:px-10 lg:pt-10`}
+        >
           <Image
             src="/images/demokrati-app-mobil.jpg"
             alt="Samme prototype på en telefon"
@@ -80,7 +113,7 @@ function AppPreview() {
             sizes="(min-width: 1024px) 20vw, 70vw"
             className="size-full rounded-t-3xl object-cover object-top ring-1 ring-border"
           />
-        </div>
+        </a>
         <figcaption className="grid gap-2">
           <p className="text-xl font-medium leading-snug tracking-tight">
             Stem fra mobilen, like lett som du bestiller en drosje

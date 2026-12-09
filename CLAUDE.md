@@ -48,8 +48,12 @@ AI chat for www.fremtidspartiet.no. Fork of Morphic (miurla/morphic), Next.js 15
 ## Start page (2026-12-08)
 - `/` is the chat first, content below: `Chat` with `frontPage` renders `components/front-page.tsx` under the empty chat and lets the page scroll (`min-h-dvh`); after the first message the chat takes the viewport (`h-dvh`) and the content is gone.
 - Text lives in `lib/front-page/content.ts`. Ideas and question pills below the fold start a chat at once (ideas send `prompt`, a question with a sentence or two of context); only the chips beside the field fill it for editing. All of these texts are excluded from «Andre har spurt» (`EXAMPLE_KEYS` in `lib/feed/store.ts`).
-- Look: near-monochrome, Schibsted Grotesk, theme follows the system. The only colour is the idea thumbnails, `--field-*` gradients in `globals.css` (the 2019 site's colour fields).
-- App screenshots in `public/images/demokrati-app-*.jpg` come from the Figma Make prototype (`Projects/fremtidspartiet-app`), which is not hosted anywhere yet.
+- Look: near-monochrome, Schibsted Grotesk, theme follows the system. The only colour is the idea thumbnails: silk stills `public/images/felt-<field>.webp` (2026-12-09, rendered with the Alkemind gradient tool from the same palettes) over the `--field-*` gradients in `globals.css`, which show while the image loads.
+- App screenshots in `public/images/demokrati-app-*.jpg` come from the Figma Make prototype (`Projects/fremtidspartiet-app`), live at https://fremtidspartietapp.vercel.app since 2026-12-09. The cards and «Prøv prototypen» link there. It runs on a demo backend in the browser with real cases from the Storting and invented votes; retake the screenshots when its cases change.
+
+## Positions (2026-12-09)
+- `lib/prompts/veiviseren.ts` has a section «Standpunkter prosjektet har tatt». Drug policy: positive to regulating cannabis and to decriminalisation; the line is that of Foreningen Tryggere Ruspolitikk (rusreform.no), with arguments from Apothek (apothek.no). The owner's instruction: answer in line with it as the project's own view, and name those sources only when the user asks where it comes from.
+- A position is stated first, then the strongest objection. Everything else stays ideas to explore.
 
 ## Rules
 - Direkte (mode key `kort`) is the default and must stay short (2–4 sentences). Check with the smoke script after any prompt change.

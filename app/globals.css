@@ -34,7 +34,7 @@
 
     --radius: 0.5rem;
 
-    /* Colour fields from the 2019 site, used as idea thumbnails on the start page */
+    /* Colour fields from the 2019 site: shown behind the idea images on the start page while they load */
     --field-violet: linear-gradient(160deg, #9879ee 10%, #e07b9c 90%);
     --field-teal: linear-gradient(130deg, #00b8c8 5%, #00cf9a 60%, #b6e86a 110%);
     --field-dusk: linear-gradient(175deg, #4a2f6f 0%, #c2475a 55%, #f58a4d 100%);

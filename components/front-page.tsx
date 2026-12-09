@@ -116,11 +116,20 @@ export function FrontPage({
               key={idea.title}
               className="grid items-center gap-6 md:grid-cols-[2fr_3fr] md:gap-16"
             >
+              {/* The flat gradient shows until the silk image has loaded */}
               <div
                 aria-hidden="true"
                 style={{ backgroundImage: `var(--field-${idea.field})` }}
-                className="aspect-video rounded-xl md:aspect-[4/3]"
-              />
+                className="relative aspect-video overflow-hidden rounded-xl md:aspect-[4/3]"
+              >
+                <Image
+                  src={`/images/felt-${idea.field}.webp`}
+                  alt=""
+                  fill
+                  sizes="(min-width: 768px) 40vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
               <div className="grid max-w-prose gap-4">
                 <h3 className="text-balance text-2xl font-medium leading-tight tracking-tight md:text-4xl">
                   {idea.title}

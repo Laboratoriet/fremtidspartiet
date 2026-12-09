@@ -11,7 +11,7 @@ export type Idea = {
   ask: string
   /** First message of that chat: the context in a sentence or two, then what we want to know */
   prompt: string
-  /** Colour field shown beside the text; the variables live in globals.css */
+  /** Colour field shown beside the text: the silk image public/images/felt-<field>.webp, over the gradient variable in globals.css */
   field: 'violet' | 'teal' | 'dusk' | 'blue'
 }
 

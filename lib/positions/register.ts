@@ -1,4 +1,4 @@
-import { PositionStatus } from './status'
+import { PositionStatus } from '@/lib/chat/elements'
 
 /**
  * Standpunktregisteret: what Fremtidspartiet has said it means, so Veiviseren
@@ -324,8 +324,97 @@ export const positions: Position[] = [
     reason: 'Vernet fra 1948 er skrevet mot staten, ikke mot modeller.',
     principles: [5, 1],
     history: ['2026-12-09: registrert']
+  },
+  {
+    topic: 'Intellektuell eiendom',
+    stance:
+      'Kunnskap bør ikke kunne eies som evig monopol. Offentlig finansiert forskning gir felles resultater, og skapere belønnes med premier og fond framfor lange enerettigheter.',
+    status: 'utledet',
+    reason:
+      'Kunnskap bygger på generasjoners felles arbeid, og tilgang veier tyngre enn monopol.',
+    principles: [6, 4, 2],
+    conflicts: 'Privat vilje til å investere uten patent.',
+    history: ['2026-12-09: registrert']
+  },
+  {
+    topic: 'Rettigheter for kunstig intelligens',
+    stance:
+      'Nei for dagens systemer. Rettigheter følger evnen til å lide, ikke evnen til å løse oppgaver. Spørsmålet tas opp igjen hvis en modell viser tegn til opplevelse.',
+    status: 'utledet',
+    reason: 'Juridisk status for AI ville i dag bli et skjold for eierne.',
+    principles: [2, 4],
+    conflicts: 'Teknologioptimismen i prinsipp 3.',
+    history: ['2026-12-09: registrert']
+  },
+  {
+    topic: 'Moralsk status og dyr',
+    stance:
+      'Moralsk status følger sansing, interesser og sårbarhet, ikke artstilhørighet. Dyr som kan lide, har krav på vern deretter.',
+    status: 'utledet',
+    reason: 'Artsgrensen er en snarvei, ikke et prinsipp.',
+    principles: [2],
+    conflicts: 'Matproduksjon, forskning og hvor grensen trekkes i praksis.',
+    history: ['2026-12-09: registrert']
+  },
+  {
+    topic: 'Digital suverenitet',
+    stance:
+      'Du eier dataene dine, identiteten din og enhver digital etterligning av deg. Ingen bruk uten klart formål, tidsgrense og samtykke som kan trekkes.',
+    status: 'utledet',
+    reason: 'Data om deg er en del av deg.',
+    principles: [5, 6],
+    conflicts: 'Forskning og tjenester som lever av store datamengder.',
+    history: ['2026-12-09: registrert']
+  },
+  {
+    topic: 'Utdanning i et AI-samfunn',
+    stance:
+      'Grunnferdighetene først, fordi den som ikke kan lese, regne og skrive selv, ikke oppdager når maskinen tar feil. Deretter å forstå, etterprøve og overprøve algoritmer, for alle i grunnskolen.',
+    status: 'utledet',
+    reason: 'Folk skal kontrollere maskinene, ikke bare bruke dem.',
+    principles: [2, 3],
+    conflicts: 'Tid i skolen og hva som må ut.',
+    history: ['2026-12-09: registrert']
+  },
+  {
+    topic: 'Oppmerksomhetsøkonomi',
+    stance:
+      'Ja, oppmerksomhet skal vernes. Forbud mot å optimalisere produkter for tid brukt, autoavspilling og endeløse feeder av som standard for barn, og rett til en feed uten personalisering.',
+    status: 'utledet',
+    reason:
+      'Tiden din er din egen, og avhengighetsskapende design er et valg noen tjener på.',
+    principles: [5, 8],
+    conflicts: 'Selvbestemmelse for voksne og ytringsrom på plattformene.',
+    history: ['2026-12-09: registrert']
+  },
+  {
+    topic: 'Genredigering som går i arv',
+    stance:
+      'Nei til endringer i arvestoffet som går videre til kommende generasjoner, inntil de kan gjøres om eller er godt forstått. Ja til det voksne gjør med egen kropp.',
+    status: 'utledet',
+    reason:
+      'Det som ikke kan reverseres, veier tyngst, og den som skal leve med det, kan ikke samtykke.',
+    principles: [1, 5],
+    conflicts: 'Muligheten til å fjerne arvelig sykdom.',
+    history: ['2026-12-09: registrert']
   }
 ]
+
+/** Stable key for a topic, used in URLs and in Redis */
+export const topicSlug = (topic: string) =>
+  topic
+    .toLowerCase()
+    .replace(/æ/g, 'ae')
+    .replace(/ø/g, 'o')
+    .replace(/å/g, 'a')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+
+/** Finds a position by its topic name or slug, forgiving about case */
+export function findPosition(topic: string): Position | undefined {
+  const slug = topicSlug(topic)
+  return positions.find(p => topicSlug(p.topic) === slug)
+}
 
 export function positionsForPrompt(): string {
   return positions

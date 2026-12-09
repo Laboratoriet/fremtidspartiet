@@ -13,6 +13,8 @@ interface RenderMessageProps {
   onOpenChange: (id: string, open: boolean) => void
   onQuerySelect: (query: string) => void
   chatId?: string
+  /** The newest answer in the chat, with nothing being written */
+  isLatest?: boolean
   addToolResult?: (params: { toolCallId: string; result: any }) => void
   onUpdateMessage?: (messageId: string, newContent: string) => Promise<void>
   reload?: (
@@ -28,6 +30,7 @@ export function RenderMessage({
   onOpenChange,
   onQuerySelect,
   chatId,
+  isLatest = false,
   addToolResult,
   onUpdateMessage,
   reload
@@ -146,6 +149,8 @@ export function RenderMessage({
                 onOpenChange={open => onOpenChange(messageId, open)}
                 chatId={chatId}
                 showActions={isLastPart}
+                onAsk={isLastPart ? onQuerySelect : undefined}
+                isLatest={isLatest}
                 messageId={messageId}
                 reload={reload}
               />

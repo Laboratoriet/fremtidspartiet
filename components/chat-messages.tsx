@@ -154,7 +154,7 @@ export function ChatMessages({
             </div>
 
             {/* Assistant messages */}
-            {section.assistantMessages.map(assistantMessage => (
+            {section.assistantMessages.map((assistantMessage, messageIndex) => (
               <div key={assistantMessage.id} className="flex flex-col gap-4">
                 <RenderMessage
                   message={assistantMessage}
@@ -163,6 +163,11 @@ export function ChatMessages({
                   onOpenChange={handleOpenChange}
                   onQuerySelect={onQuerySelect}
                   chatId={chatId}
+                  isLatest={
+                    !isLoading &&
+                    sectionIndex === sections.length - 1 &&
+                    messageIndex === section.assistantMessages.length - 1
+                  }
                   addToolResult={addToolResult}
                   onUpdateMessage={onUpdateMessage}
                   reload={reload}

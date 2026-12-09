@@ -105,18 +105,19 @@ export function pickSome<T>(items: T[], count: number): T[] {
 }
 
 /**
- * «Hvis vi stilte til valg»: ten things the project would promise if it ran.
- * Wording approved by the owner 2026-12-09.
+ * «Hvis vi stilte til valg»: ten issues voters rank highest, each with what
+ * the project would promise. A draft from 2026-12-09; the list is also in
+ * lib/prompts/veiviseren.ts, so change both.
  */
 export const promises: string[] = [
-  'Forbud mot lobbyisme.',
-  'Statsråder som kan faget sitt.',
-  'Borgerlønn til alle.',
-  'Høyere skatt for de rikeste og de største selskapene.',
-  'Lavere skatt for dem som starter noe nytt.',
-  'En fremtidskomité på Stortinget.',
-  'En skole som tilpasser seg eleven, ikke omvendt.',
-  'Et støtteapparat som følger opp barn, ikke bare saker.',
-  'Lykke som mål, ikke bare BNP.',
-  'En økonomi som lever av kunnskap, ikke råvarer.'
+  'Skatt: mer på formue og arv, mindre på arbeid.',
+  'Helse: psykolog like lett å få time hos som fastlege.',
+  'Forsvar: beredskap som også gjelder strøm, mat og nett.',
+  'Klima: ingen nye oljefelt, og en plan for dem som jobber på de gamle.',
+  'Økonomi: borgerlønn som gulv under alle.',
+  'Innvandring: rett til å jobbe fra første måned.',
+  'Kriminalitet: ungdomsarbeidere før fengselsceller.',
+  'Skole: undervisning som tilpasser seg eleven.',
+  'Eldreomsorg: teknologi som gir pleierne mer tid til folk.',
+  'Bolig: hjem å bo i, ikke å spekulere i.'
 ]

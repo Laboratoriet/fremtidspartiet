@@ -57,11 +57,12 @@ AI chat for www.fremtidspartiet.no. Fork of Morphic (miurla/morphic), Next.js 15
 
 ## Positions (2026-12-09)
 - `lib/prompts/veiviseren.ts` has a section «Standpunkter prosjektet har tatt». Drug policy: positive to regulating cannabis and to decriminalisation; the line is that of Foreningen Tryggere Ruspolitikk (rusreform.no), with arguments from Apothek (apothek.no). The owner's instruction: answer in line with it as the project's own view, and name those sources only when the user asks where it comes from.
-- A position is stated first, then the strongest objection. Everything else stays ideas to explore.
+- Owner's instruction 2026-12-09: Veiviseren takes positions well beyond what is adopted, reasoned from the project's values. Section «Standpunkt» in the prompt sets three levels and the answer always says which: adopted («er positivt til»), the ideas and the ten promises («vil»), everything else derived («har ikke vedtatt noe, men ut fra verdiene peker det mot …»). No position on conscience questions, faith, or wars between other countries. Never voting advice, never praise or attacks on named parties.
+- Open questions and ideas from the start page are answered as thought experiments: concrete picture, a real example, where the project lands, one hard point (4–5 sentences). The owner found the old «idea, then strongest objection» answers dismissive.
 
 ## Review (2026-12-09)
 - Direkte answers ran 200+ words and 20 of 24 ended with a question. The prompt now caps one question at 2–4 sentences (about 70 words), makes the closing question rare, forbids «vi» for the project, declines off-topic requests, and explains what each front-page question is really asking. Measure with a batch of questions before loosening any of it.
-- The promise list is «Hvis vi stilte til valg» (owner's choice; «10 tomme løfter» is retired). Its items are listed in the prompt too: change both.
+- The promise list is «Hvis vi stilte til valg» (owner's choice; «10 tomme løfter» is retired). Since 2026-12-09 it is ten issues voters rank highest (ISF's election study 2025: tax 25 %, health 18 %, defence and foreign policy 15 %, climate 13 %; Opinion, Kantar and Norsk medborgerpanel for the rest; no single source ranks all ten) with a promise for each. Drafted by Claude, not yet approved line by line by the owner. Its items are listed in the prompt too: change both.
 
 ## Rules
 - Direkte (mode key `kort`) is the default and must stay short (2–4 sentences). Check with the smoke script after any prompt change.

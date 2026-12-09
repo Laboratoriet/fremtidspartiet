@@ -220,7 +220,7 @@ export function FrontPage({
         <SectionHeading
           id="hvis-vi-stilte"
           title="Hvis vi stilte til valg"
-          note="Ti ting vi ville lovet. Vi stiller ikke, så de står her i stedet."
+          note="Ti saker velgerne sier er viktigst, og hva vi ville lovet. Vi stiller ikke, så de står her i stedet."
         />
         <ol className="gap-x-16 border-t md:columns-2">
           {promises.map((promise, index) => (

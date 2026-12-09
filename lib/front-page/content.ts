@@ -31,7 +31,7 @@ export const ideas: Idea[] = [
     title: 'Trenger vi egentlig én støvsuger hver?',
     text: [
       'Noen ting er det kjekt å eie. Andre bruker man så sjelden at hovedfunksjonen blir å ta opp plass på roterommet.',
-      'Vi ønsker oss et delesamfunn: utstyrssentraler der du låner verktøy slik du låner bøker på biblioteket, og små utstyrssentraler i borettslag og nabolag. Så slipper du å kjøpe en ny drill for å henge opp den ene hylla.'
+      'Vi ønsker oss et delesamfunn: utstyrssentraler der du låner verktøy slik du låner bøker på biblioteket, og mindre utgaver i borettslag og nabolag. Så slipper du å kjøpe en ny drill for å henge opp den ene hylla.'
     ],
     ask: 'Spør Veiviseren om delesamfunnet',
     prompt:
@@ -41,12 +41,12 @@ export const ideas: Idea[] = [
   {
     title: 'Sola vil fortsatt skinne når olja blir borte',
     text: [
-      'Oljen tar slutt, før eller siden. Det må kommende generasjoner håndtere.',
+      'Olja tar slutt, før eller siden. Det blir problemet til dem som kommer etter oss.',
       'Vi kan gjøre det enklere for dem ved å satse hardt på sol, vind, vann og jordvarme nå, og fase ut olje og gass mens vi fortsatt har råd til å velge tempoet selv.'
     ],
     ask: 'Spør Veiviseren om livet etter olja',
     prompt:
-      'Fremtidspartiet mener Norge bør satse hardt på sol, vind, vann og jordvarme nå, og fase ut olje og gass mens vi fortsatt kan velge tempoet selv. Hva skal Norge leve av etter oljen? Vis hvordan en realistisk overgang kan se ut, og hva den krever av oss.',
+      'Fremtidspartiet mener Norge bør satse hardt på sol, vind, vann og jordvarme nå, og fase ut olje og gass mens vi fortsatt kan velge tempoet selv. Hva skal Norge leve av etter olja? Vis hvordan en realistisk overgang kan se ut, og hva den krever av oss.',
     field: 'dusk'
   },
   {
@@ -65,22 +65,25 @@ export const ideas: Idea[] = [
 export const openQuestions: string[] = [
   'Kan en stat ha en psykolog?',
   'Hvorfor brukertester vi tannbørster, men ikke lover?',
-  'Hva om vi byttet penger med timer, og alle fikk like mye?',
+  'Hva om vi byttet ut penger med timer, og alle fikk like mange?',
   'Hvem tar ansvar når en algoritme avgjør saken din?',
   'Vi eier staten. Oppfører vi oss som eiere?',
   'Hva skal vi fylle livet med når vi ikke lenger må jobbe?'
 ]
 
-/** Draft wording (2026-12-08), built from the founder's early notes. Not yet approved. */
-export const emptyPromises: string[] = [
-  'Forby lobbyisme i politikken.',
+/**
+ * «Hvis vi stilte til valg»: ten things the project would promise if it ran.
+ * Wording approved by the owner 2026-12-09.
+ */
+export const promises: string[] = [
+  'Forbud mot lobbyisme.',
   'Statsråder som kan faget sitt.',
-  'Borgerlønn.',
+  'Borgerlønn til alle.',
   'Høyere skatt for de rikeste og de største selskapene.',
   'Lavere skatt for dem som starter noe nytt.',
-  'Forskning foran synsing.',
-  'Utdanning tilpasset hver enkelt.',
+  'En fremtidskomité på Stortinget.',
+  'En skole som tilpasser seg eleven, ikke omvendt.',
   'Et støtteapparat som følger opp barn, ikke bare saker.',
-  'Lykke som mål, ved siden av vekst.',
-  'Vekst gjennom kunnskap, ikke råvarer.'
+  'Lykke som mål, ikke bare BNP.',
+  'En økonomi som lever av kunnskap, ikke råvarer.'
 ]

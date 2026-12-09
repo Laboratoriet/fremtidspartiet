@@ -58,6 +58,10 @@ AI chat for www.fremtidspartiet.no. Fork of Morphic (miurla/morphic), Next.js 15
 - `lib/prompts/veiviseren.ts` has a section «Standpunkter prosjektet har tatt». Drug policy: positive to regulating cannabis and to decriminalisation; the line is that of Foreningen Tryggere Ruspolitikk (rusreform.no), with arguments from Apothek (apothek.no). The owner's instruction: answer in line with it as the project's own view, and name those sources only when the user asks where it comes from.
 - A position is stated first, then the strongest objection. Everything else stays ideas to explore.
 
+## Review (2026-12-09)
+- Direkte answers ran 200+ words and 20 of 24 ended with a question. The prompt now caps one question at 2–4 sentences (about 70 words), makes the closing question rare, forbids «vi» for the project, declines off-topic requests, and explains what each front-page question is really asking. Measure with a batch of questions before loosening any of it.
+- The promise list is «Hvis vi stilte til valg» (owner's choice; «10 tomme løfter» is retired). Its items are listed in the prompt too: change both.
+
 ## Rules
 - Direkte (mode key `kort`) is the default and must stay short (2–4 sentences). Check with the smoke script after any prompt change.
 - Facts about the project come only from the prompt module; the assistant must never invent people, numbers or contact details, and never name the studio behind it.

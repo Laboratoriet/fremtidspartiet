@@ -1,4 +1,4 @@
-import { emptyPromises, ideas, openQuestions } from '@/lib/front-page/content'
+import { ideas, openQuestions, promises } from '@/lib/front-page/content'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -220,14 +220,14 @@ export function FrontPage({
         </div>
       </section>
 
-      <section aria-labelledby="tomme-lofter">
+      <section aria-labelledby="hvis-vi-stilte">
         <SectionHeading
-          id="tomme-lofter"
-          title="10 tomme løfter"
-          note="Tomme, fordi vi ikke stiller til valg. Løfter, fordi noen burde gi dem."
+          id="hvis-vi-stilte"
+          title="Hvis vi stilte til valg"
+          note="Ti ting vi ville lovet. Vi stiller ikke, så de står her i stedet."
         />
         <ol className="gap-x-16 border-t md:columns-2">
-          {emptyPromises.map((promise, index) => (
+          {promises.map((promise, index) => (
             <li
               key={promise}
               className="grid break-inside-avoid grid-cols-[3rem_1fr] border-b py-4 text-lg font-medium leading-snug"

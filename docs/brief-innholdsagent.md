@@ -28,7 +28,7 @@ A curious Norwegian adult who is tired of party politics and has thirty seconds.
 - **Norwegian bokmål.** Plain, spoken, short sentences. Write the way a clever friend talks, not the way a party programme reads.
 - **Questions over answers.** The best headline is a question the reader has not quite asked themselves: «Trenger vi egentlig én støvsuger hver?», «Kan en stat ha en psykolog?».
 - **Concrete over abstract.** A drill, a vacuum cleaner, BankID, the tax return. Not «bærekraftig ressursutnyttelse».
-- **Dry humour, no sarcasm.** «10 tomme løfter» is the register: self-aware, never sneering.
+- **Dry humour, no sarcasm.** «Hvis vi stilte til valg» (earlier «10 tomme løfter») is the register: self-aware, never sneering.
 - **Honest about what this is.** Never write as if the party stands for election, has members, or has achieved something. It proposes and asks.
 - **Optimistic about technology, not naive.** Every idea should survive the question «og hvem taper på dette?».
 
@@ -70,7 +70,7 @@ The `prompt` is the first message of the chat, written as if the visitor asked i
 
 Single questions shown as pills under «Spørsmål vi ikke blir ferdige med». Max 70 characters, must make sense alone, must not have an obvious answer. Picking one sends it to Veiviseren as it stands.
 
-### 3. «10 tomme løfter»
+### 3. «Hvis vi stilte til valg» (earlier «10 tomme løfter»)
 
 The current ten are a first draft and need your best work. Each is one short line (max 60 characters). They are called empty because the party cannot keep them, and promises because someone should make them. A good one is specific enough to disagree with.
 

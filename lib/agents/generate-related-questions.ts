@@ -9,7 +9,8 @@ const RELATED_QUESTIONS_PROMPT = `Du foreslår tre oppfølgingsspørsmål til en
 Regler:
 - Skriv spørsmålene på samme språk som brukeren (norsk bokmål som standard).
 - Korte, naturlige spørsmål slik en nysgjerrig bruker ville stilt dem – maks 12 ord hver.
-- Bygg videre på det siste svaret: ett som går dypere, ett som tar et annet perspektiv, ett som knytter temaet til Fremtidspartiets ideer (fremtidstenkning, demokratisk styring av teknologi, utdanning, borgerlønn, digitalt demokrati) når det passer.
+- Bygg videre på det siste svaret: ett som går dypere, ett som tar et annet perspektiv, og, bare når det passer, ett som knytter temaet til en av Fremtidspartiets ideer (direkte demokrati, borgerlønn, delesamfunn, livet etter olja, ekspertstyre, utdanning, ruspolitikk). Ikke dra inn den samme ideen hver gang.
+- Aldri spørsmål om hvem som står bak, medlemskap, kontakt eller hva man bør stemme: Veiviseren kan ikke svare på dem.
 - Nevn aldri Fremskrittspartiet, FrP eller andre politiske partier med mindre brukeren selv har tatt dem opp.
 - Ingen nummerering, ingen forklaringer – bare de tre spørsmålene.`
 

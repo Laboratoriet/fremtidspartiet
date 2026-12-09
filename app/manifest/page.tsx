@@ -71,8 +71,8 @@ export default function ManifestPage() {
           <h2>4. Hvordan jobber vi?</h2>
           <h3>— Veiviseren</h3>
           <p>
-            Vi har utviklet en AI-samtalepartner kalt Veiviseren, som er trent
-            på Fremtidspartiets tekster, prinsipper og bidrag. Du kan stille den
+            Vi har utviklet en AI-samtalepartner kalt Veiviseren, som kjenner
+            Fremtidspartiets tekster og prinsipper. Du kan stille den
             spørsmål om politikk, ideer, eller dele egne refleksjoner. Den er
             ikke allvitende, men åpen.
           </p>
@@ -84,7 +84,7 @@ export default function ManifestPage() {
           </p>
           <h3>— Åpen deltakelse</h3>
           <p>
-            Alle som vil kan sende inn forslag. Vi tror ikke politikk er noe man
+            Alle kan dele ideer og forslag i samtalen med Veiviseren. Vi tror ikke politikk er noe man
             skal bli ekspert på først. Tvert imot: den må formes nedenfra, av
             virkelige liv.
           </p>
@@ -101,7 +101,7 @@ export default function ManifestPage() {
               Kan vi bygge et åpent delingssamfunn uten overvåkning?
             </li>
             <li>
-              Hvordan balanserer vi felleskap og frihet i en ny tid?
+              Hvordan balanserer vi fellesskap og frihet i en ny tid?
             </li>
             <li>
               Hva slags skole trenger barna som skal arve klimakrisen?

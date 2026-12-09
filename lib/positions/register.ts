@@ -4,7 +4,8 @@ import { PositionStatus } from '@/lib/chat/elements'
  * Standpunktregisteret: what Fremtidspartiet has said it means, so Veiviseren
  * answers the same way next week and under another wording.
  *
- * - `vedtatt`: decided by the owner.
+ * - `vedtatt`: decided by the owner, who writes the philosophy and settles
+ *   the positions that matter most. Everything else is left to derivation.
  * - `foreslått`: an idea or promise on the site, wanted but not worked out.
  * - `utledet`: a candidate Veiviseren reasoned its way to. Not adopted. The
  *   owner can promote it, change it or delete it.
@@ -33,7 +34,7 @@ export const positions: Position[] = [
     status: 'vedtatt',
     reason:
       'Hjelp virker bedre enn straff, og straffen rammer dem som har minst.',
-    principles: [2, 5],
+    principles: [3, 8],
     conflicts: 'Hensynet til unge og til folkehelsen.',
     history: ['2026-12-09: registrert']
   },
@@ -44,7 +45,7 @@ export const positions: Position[] = [
     status: 'foreslått',
     reason:
       'Overskuddet fra automatisering skal deles, og arbeid skal være et valg.',
-    principles: [5, 6, 2],
+    principles: [3, 5, 8],
     conflicts: 'Finansieringen og viljen til å jobbe.',
     history: ['2026-12-09: registrert']
   },
@@ -55,19 +56,23 @@ export const positions: Position[] = [
     status: 'foreslått',
     reason:
       'Infrastrukturen finnes, og makt skal ligge nærmest dem den gjelder.',
-    principles: [2, 4],
+    principles: [4, 8],
     conflicts: 'Hvem formulerer spørsmålene, og hvem deltar.',
     history: ['2026-12-09: registrert']
   },
   {
     topic: 'Olje og gass',
     stance:
-      'Nei til nye letebrønner. Fas ut mens Norge kan velge tempoet selv, med en plan for dem som jobber der.',
-    status: 'foreslått',
-    reason: 'Et nytt felt låser utslipp i tiår for dem som ikke får stemme.',
-    principles: [1],
-    conflicts: 'Inntekter og arbeidsplasser i dag.',
-    history: ['2026-12-09: registrert']
+      'Norge avslutter gradvis letingen etter nye fossile ressurser og har som politisk mål å fase ut hoveddelen av olje- og gassproduksjonen innen 2050. Tempoet vurderes løpende ut fra global etterspørsel, klimaeffekt, teknologi og mulighetene for nye arbeidsplasser.',
+    status: 'vedtatt',
+    reason:
+      'Hundre år er for langt til å være en ambisjon, og brå nedstengning har store økonomiske og energipolitiske følger. Norge har kapitalen, kompetansen og infrastrukturen til en planlagt overgang. 2050 er et politisk mål, ikke en beregnet sluttdato.',
+    principles: [2, 11, 1],
+    conflicts: 'Inntekter, arbeidsplasser og Europas energiforsyning.',
+    history: [
+      '2026-12-09: registrert',
+      '2026-12-09: endret og vedtatt av eier: mål om utfasing innen 2050'
+    ]
   },
   {
     topic: 'Fremtidige generasjoner på Stortinget',
@@ -75,7 +80,7 @@ export const positions: Position[] = [
       'Ja. En fremtidskomité som kan kreve konsekvensvurderinger og bremse, men ikke overstyre flertallet.',
     status: 'foreslått',
     reason: 'De som kommer etter oss, betaler for vedtakene uten å stemme.',
-    principles: [1],
+    principles: [2],
     conflicts: 'Hvem definerer fremtidens interesser.',
     history: ['2026-12-09: registrert']
   },
@@ -101,95 +106,120 @@ export const positions: Position[] = [
   },
   {
     topic: 'Monarkiet',
-    stance: 'Ja til å avskaffe det. Statsoverhodet bør velges.',
-    status: 'utledet',
+    stance:
+      'Monarkiet beholdes inntil videre. Det kan være en nøytral og samlende stemme i saker som er større enn politikk.',
+    status: 'vedtatt',
     reason:
-      'Ingen arver verv i et demokrati; legitimitet veier tyngre enn tradisjon.',
-    principles: [4],
-    conflicts: 'Et samlende symbol går tapt.',
-    history: ['2026-12-09: registrert']
+      'Kongen har ingen politisk makt, så prinsippet om arvet makt rammes ikke direkte, og et upolitisk samlingspunkt har en verdi.',
+    principles: [4, 8],
+    conflicts:
+      'Et verv som går i arv, og prinsippet om at kunnskap trumfer tradisjon.',
+    history: [
+      '2026-12-09: registrert',
+      '2026-12-09: endret fra avskaffe til beholde inntil videre, vedtatt av eier (begrunnelsen er utfylt av Claude)'
+    ]
   },
   {
     topic: 'EU',
-    stance: 'Ja til medlemskap.',
-    status: 'utledet',
-    reason: 'Gjennom EØS følger Norge reglene uten å være med på å lage dem.',
-    principles: [1, 2],
-    conflicts: 'Fiskeri, landbruk og avstand til beslutningene.',
-    history: ['2026-12-09: registrert']
+    stance: 'Skeptisk til fullt medlemskap. Norge beholder EØS-avtalen.',
+    status: 'vedtatt',
+    reason:
+      'Beslutninger skal tas nær dem de gjelder, og EØS gir markedsadgang uten full avståelse av myndighet.',
+    principles: [7, 6],
+    conflicts: 'Gjennom EØS følger Norge regler det ikke er med på å lage.',
+    history: [
+      '2026-12-09: registrert',
+      '2026-12-09: endret fra ja til skeptisk, vedtatt av eier (begrunnelsen er utfylt av Claude)'
+    ]
   },
   {
     topic: 'NATO',
-    stance: 'Ja, Norge bør bli værende.',
-    status: 'utledet',
-    reason: 'Et lite land ved en atommakt kan ikke forsvare seg alene.',
-    principles: [1],
-    conflicts: 'Avhengighet av USA og frykt som rådgiver.',
-    history: ['2026-12-09: registrert']
+    stance:
+      'Norge bør være medlem så lenge medlemskapet bidrar til nasjonal sikkerhet og internasjonal stabilitet, og samtidig arbeide for sterkere internasjonale institusjoner og en verden der militære allianser gradvis trengs mindre.',
+    status: 'vedtatt',
+    reason:
+      'Kunnskapsbasert risikovurdering er noe annet enn fryktbasert politikk. Å overse reelle trusler er ikke mer rasjonelt enn å overdrive dem.',
+    principles: [10, 8, 2],
+    conflicts: 'Avhengighet av stormakter.',
+    history: ['2026-12-09: registrert', '2026-12-09: vedtatt av eier']
   },
   {
     topic: 'Abort',
-    stance: 'Den gravide bestemmer selv.',
-    status: 'utledet',
-    reason: 'Du eier din egen kropp.',
-    principles: [5],
+    stance:
+      'Selvbestemt abort fram til fosteret har en realistisk mulighet til å overleve utenfor livmoren. Etter det avgjøres saken med medisinske og etiske vurderinger, der den gravides helse og selvbestemmelse veier tungt. Ingen fast ukegrense som ikke kan justeres med medisinsk kunnskap.',
+    status: 'vedtatt',
+    reason:
+      'Kroppslig selvbestemmelse veier svært tungt, og fosterets gradvise utvikling er en reell etisk problemstilling. Grensen bygger på medisin og etikk, ikke religion eller politisk tradisjon.',
+    principles: [3, 8],
     conflicts: 'Fosterets moralske status sent i svangerskapet.',
-    history: ['2026-12-09: registrert']
+    history: ['2026-12-09: registrert', '2026-12-09: endret og vedtatt av eier']
   },
   {
     topic: 'Aktiv dødshjelp',
     stance:
-      'Ja, for samtykkekompetente voksne med uutholdelig lidelse, under streng uavhengig kontroll.',
-    status: 'utledet',
-    reason: 'Du eier ditt eget liv, også slutten.',
-    principles: [5],
+      'Ja til assistert livsavslutning for samtykkekompetente voksne med vedvarende, uutholdelig lidelse, under streng medisinsk og juridisk kontroll. Ikke nødvendigvis begrenset til dem med kort forventet levetid. Kontrollen skal fange opp press, midlertidige kriser og manglende tilgang til behandling og omsorg.',
+    status: 'vedtatt',
+    reason:
+      'Retten til egen kropp omfatter også slutten av livet. Ingen skal velge døden fordi samfunnet ikke tilbyr et verdig liv.',
+    principles: [3, 1],
     conflicts: 'Press på syke og eldre.',
-    history: ['2026-12-09: registrert']
+    history: ['2026-12-09: registrert', '2026-12-09: vedtatt av eier']
   },
   {
-    topic: 'Kriger mellom andre land',
+    topic: 'Internasjonale konflikter',
     stance:
-      'Folkeretten og vern av sivile gjelder alle parter. Ingen side holdes med som folk.',
-    status: 'utledet',
-    reason: 'Regler som bare gjelder noen, er ikke regler.',
-    principles: [1, 7],
-    history: ['2026-12-09: registrert']
+      'Fremtidspartiet tar konkrete standpunkter i internasjonale konflikter ut fra folkeretten, menneskerettighetene, dokumenterte handlinger og følgene for sivile. Det kan støtte sanksjoner, våpenstøtte, diplomati, boikott og internasjonal straffeforfølgelse når det er begrunnet.',
+    status: 'vedtatt',
+    reason:
+      'Upartiskhet om fakta er ikke nøytralitet mellom en angriper og et offer. Alle aktører måles med samme standard, uansett nasjonalitet, religion og allianser.',
+    principles: [6, 8, 10],
+    conflicts: 'Faren for å ta feil i en uoversiktlig konflikt.',
+    history: ['2026-12-09: registrert', '2026-12-09: endret og vedtatt av eier']
   },
   {
     topic: 'Stemmerett for 16-åringer',
-    stance: 'Ja.',
-    status: 'utledet',
-    reason: 'De som skal leve lengst med vedtakene, bør ha stemme i dem.',
-    principles: [1],
+    stance:
+      'Stemmerettsalderen senkes til 16 år ved alle valg. Fremtidspartiet vil også utforske hvordan barn og fremtidige generasjoner kan få større representasjon i politiske beslutninger.',
+    status: 'vedtatt',
+    reason:
+      'Yngre mennesker lever lengst med følgene av dagens vedtak, og interessene deres fortjener større demokratisk vekt.',
+    principles: [2, 6],
     conflicts: 'Modenhet og påvirkning.',
-    history: ['2026-12-09: registrert']
+    history: ['2026-12-09: registrert', '2026-12-09: vedtatt av eier']
   },
   {
     topic: 'Flyktninger',
-    stance: 'Ja til flere, med rett til å jobbe fra første måned.',
-    status: 'utledet',
-    reason: 'Det dyre er ventingen, ikke antallet.',
-    principles: [2, 5],
-    conflicts: 'Kostnader til mottak, bolig og opplæring.',
-    history: ['2026-12-09: registrert']
+    stance:
+      'Norge bidrar aktivt til å beskytte mennesker på flukt. Mottakskapasiteten bygges ut med bedre boligpolitikk, raskere saksbehandling og effektiv integrering, og asylsøkere får arbeide så raskt som praktisk mulig.',
+    status: 'vedtatt',
+    reason:
+      'Det er lite konstruktivt å være prinsipielt for et høyere eller lavere antall uten å se på behov og kapasitet. Dagens kapasitet er ikke en naturgitt grense.',
+    principles: [1, 11, 3],
+    conflicts: 'Kostnader og press på boliger og tjenester.',
+    history: ['2026-12-09: registrert', '2026-12-09: endret og vedtatt av eier']
   },
   {
     topic: 'Stat og kirke',
-    stance: 'Ja til fullt skille.',
-    status: 'utledet',
-    reason: 'Livssyn er den enkeltes sak, og staten skal ikke ha en religion.',
-    principles: [5],
+    stance:
+      'Fullt skille mellom stat og religion. Ingen religion eller noe livssyn har særstilling i Grunnloven eller forvaltningen, og religionsfrihet og retten til ikke å være religiøs vernes likt.',
+    status: 'vedtatt',
+    reason:
+      'Tro er et individuelt anliggende. Staten skal ikke avgjøre metafysiske spørsmål eller favorisere én forståelse av virkeligheten.',
+    principles: [3, 8],
     conflicts: 'Kulturarv og kirkebygg.',
-    history: ['2026-12-09: registrert']
+    history: ['2026-12-09: registrert', '2026-12-09: vedtatt av eier']
   },
   {
     topic: 'Ansiktsgjenkjenning hos politiet',
     stance: 'Nei i offentlige rom.',
-    status: 'utledet',
+    status: 'vedtatt',
     reason: 'Den gjør alle til mistenkte, og frykt begrunner ikke overvåkning.',
-    principles: [7, 5],
+    principles: [3, 10],
     conflicts: 'Oppklaring av alvorlig kriminalitet.',
-    history: ['2026-12-09: registrert']
+    history: [
+      '2026-12-09: registrert',
+      '2026-12-09: godkjent av eier uten endring'
+    ]
   },
   {
     topic: 'Bompenger',
@@ -197,65 +227,77 @@ export const positions: Position[] = [
       'Ja som pris på kø og utslipp, nei som evig finansiering av nye veier.',
     status: 'utledet',
     reason: 'Den som kjører i kø, legger kostnader på alle andre.',
-    principles: [2, 6],
+    principles: [5, 8],
     conflicts: 'Rammer dem uten alternativ til bil.',
     history: ['2026-12-09: registrert']
   },
   {
     topic: 'Rett til aldri å jobbe',
-    stance: 'Ja, og den er bare reell med borgerlønn.',
-    status: 'utledet',
-    reason: 'Du eier din egen tid.',
-    principles: [5, 6],
-    conflicts: 'Hvem gjør arbeidet samfunnet trenger.',
-    history: ['2026-12-09: registrert']
+    stance:
+      'Alle har rett til et verdig liv, uavhengig av om de deltar i lønnet arbeid. Borgerlønn eller en tilsvarende universell inntektsgaranti sikrer den friheten. Det er ikke en rett til å få ethvert ønsket forbruk betalt av andre.',
+    status: 'vedtatt',
+    reason:
+      'Et menneskes verdi bestemmes ikke av økonomisk produktivitet. Automatisering bør gjøre arbeid mindre nødvendig, ikke arbeidsledighet til et større problem. Arbeid kan være meningsfullt uten å være et krav for å eksistere.',
+    principles: [3, 1, 9],
+    conflicts: 'Finansiering, og hvem som gjør arbeidet samfunnet trenger.',
+    history: ['2026-12-09: registrert', '2026-12-09: endret og vedtatt av eier']
   },
   {
     topic: 'AI som statsråd',
     stance:
-      'Nei. AI skal brukes hardt i departementene, men en statsråd må kunne kastes.',
-    status: 'utledet',
-    reason: 'Makt uten noen å stille til ansvar er ikke demokratisk.',
-    principles: [2, 4],
-    conflicts: 'Prinsippet om at kunnskap skal styre.',
-    history: ['2026-12-09: registrert']
+      'Ja, på sikt. Kunstig intelligens bør kunne utøve offentlig beslutningsmyndighet når den oppfyller krav til demokratisk legitimitet, kompetanse, åpenhet, kontroll og ansvarlighet. Start med avgrensede ansvarsområder og kontrollerte forsøk. Systemet skal alltid kunne stanses og overprøves, og det skal finnes en juridisk ansvarlig instans.',
+    status: 'vedtatt',
+    reason:
+      'Det avgjørende er hvor godt makten utøves og kontrolleres, ikke hva slags intelligens som utøver den. Å reservere politiske roller for biologiske mennesker av prinsipp er tradisjon, ikke kunnskap.',
+    principles: [8, 6, 9, 11],
+    conflicts: 'Demokratisk legitimitet og hvem som står ansvarlig.',
+    history: [
+      '2026-12-09: registrert',
+      '2026-12-09: endret fra nei til ja på sikt, vedtatt av eier'
+    ]
   },
   {
     topic: 'Kjernekraft',
     stance:
-      'Ja, også før den er lønnsom, med små reaktorer først og staten som bærer risikoen.',
-    status: 'utledet',
+      'Ja, som en aktiv del av Norges langsiktige energistrategi. Staten investerer i kompetanse, forskning, regulatorisk kapasitet og prosjektutvikling, også før kortsiktig lønnsomhet er på plass. Teknologivalget følger kunnskapsgrunnlaget og er ikke låst til små modulære reaktorer.',
+    status: 'vedtatt',
     reason:
-      'Stabil utslippsfri kraft er en investering for dem som kommer etter oss.',
-    principles: [1, 3],
-    conflicts: 'Kostnadsoverskridelser og avfall.',
-    history: ['2026-12-09: registrert']
+      'Å avvise en energiteknologi prinsipielt er uforenlig med teknologisk åpenhet. Kjernekraft møter samme krav til kostnad, sikkerhet, avfall og miljø som andre energikilder.',
+    principles: [9, 2, 8],
+    conflicts: 'Kostnader, byggetid og avfall.',
+    history: [
+      '2026-12-09: registrert',
+      '2026-12-09: vedtatt av eier, ikke låst til små reaktorer'
+    ]
   },
   {
     topic: 'Å eie natur',
     stance:
-      'Nei. Bruksrett ja, men ingen kan kjøpe retten til å ødelegge eller stenge natur.',
-    status: 'utledet',
-    reason: 'Det ingen har skapt, eier vi sammen.',
-    principles: [6, 1],
+      'Ingen har absolutt eiendomsrett til naturressurser som fantes før menneskelig aktivitet. Privat eierskap til grunn, skog og naturområder kan finnes, men med et tydelig forvalteransvar. Verdier skapt av arbeid og investeringer kan eies privat; verdier som kommer av knapphet, naturressurser eller fellesskapets investeringer, skal i større grad tilfalle fellesskapet.',
+    status: 'vedtatt',
+    reason:
+      'Det er forskjell på å eie et hus man har bygget, og å eie verdien av en strandlinje som har ligget der i tusenvis av år. Det åpner for grunnrenteskatt, tomteverdiskatt, sterk allemannsrett og naturvern.',
+    principles: [5, 2],
     conflicts: 'Privat eiendomsrett.',
-    history: ['2026-12-09: registrert']
+    history: ['2026-12-09: registrert', '2026-12-09: endret og vedtatt av eier']
   },
   {
     topic: 'Økonomisk vekst',
-    stance: 'Nei som mål i seg selv. Vekst er et middel som må begrunnes.',
-    status: 'utledet',
-    reason: 'Målet er gode liv, og BNP måler ikke det.',
-    principles: [8, 1],
-    conflicts: 'Velferd finansiert av vekst.',
-    history: ['2026-12-09: registrert']
+    stance:
+      'Økonomisk vekst er ikke et selvstendig politisk mål. Fremgang måles i livskvalitet, helse, frihet, tilgjengelig tid, kunnskap, miljø og samfunnets robusthet. Vekst er ønskelig når den bidrar til dette.',
+    status: 'vedtatt',
+    reason:
+      'BNP måler økonomisk aktivitet, ikke samfunnets tilstand. Et samfunn som får høyere livskvalitet med færre ressurser, har gjort fremskritt også uten vekst.',
+    principles: [1, 2],
+    conflicts: 'Velferd som i dag finansieres av vekst.',
+    history: ['2026-12-09: registrert', '2026-12-09: vedtatt av eier']
   },
   {
     topic: 'Kognitiv og biologisk selvbestemmelse',
     stance: 'Ja, for samtykkekompetente voksne.',
     status: 'utledet',
     reason: 'Kropp og sinn er dine egne.',
-    principles: [5],
+    principles: [3],
     conflicts: 'Vern av barn og dem som ikke kan samtykke.',
     history: ['2026-12-09: registrert']
   },
@@ -264,35 +306,39 @@ export const positions: Position[] = [
     stance: 'Nei. Flertallet bestemmer hva vi vil, ikke hva som er sant.',
     status: 'utledet',
     reason: 'Fakta avgjøres av forskning, mål av borgerne.',
-    principles: [2],
+    principles: [8],
     conflicts: 'Folkestyrets siste ord.',
     history: ['2026-12-09: registrert']
   },
   {
-    topic: 'Statlig eierandel i AI-verdiskaping',
-    stance: 'Ja, gjennom et fond etter modell av oljefondet.',
-    status: 'utledet',
+    topic: 'Fellesskapets andel av AI-verdiskapingen',
+    stance:
+      'Fellesskapet skal ha en betydelig andel av verdiskapingen fra automatisering og kunstig intelligens, gjennom offentlige investeringer, et nasjonalt teknologifond, eierskap, skatt på ekstraordinær kapitalavkastning og offentlig digital infrastruktur. Ikke krav om statlig eierskap i alle AI-selskaper.',
+    status: 'vedtatt',
     reason:
-      'Verdien bygger på felles data og forskning, og overskuddet havner ellers hos få.',
-    principles: [6, 4],
-    conflicts: 'Staten som dårlig eier.',
-    history: ['2026-12-09: registrert']
+      'Verdien i moderne AI bygger på generasjoner med menneskelig kunnskap, offentlig forskning og kollektivt produsert informasjon. Produktivitetsgevinsten skal ikke tilfalle et lite antall kapitaleiere alene.',
+    principles: [5, 6, 1],
+    conflicts: 'Investeringsvilje og staten som eier.',
+    history: ['2026-12-09: registrert', '2026-12-09: endret og vedtatt av eier']
   },
   {
     topic: 'Liv uten digital identitet',
     stance: 'Ja. Det skal alltid finnes en fullverdig analog vei.',
-    status: 'utledet',
+    status: 'vedtatt',
     reason: 'Du eier dataene dine, og sporbarhet blir overvåkning.',
-    principles: [5, 7],
+    principles: [3, 10],
     conflicts: 'Spenningen mot digitalt direkte demokrati med BankID.',
-    history: ['2026-12-09: registrert']
+    history: [
+      '2026-12-09: registrert',
+      '2026-12-09: godkjent av eier uten endring'
+    ]
   },
   {
     topic: 'Livsforlengelse',
     stance: 'Ja, når helsen følger med og tilgangen deles.',
     status: 'utledet',
     reason: 'Medisin som fjerner forfall, er teknologi brukt riktig.',
-    principles: [3, 8],
+    principles: [1, 9],
     conflicts: 'Ulik tilgang og en eldre befolkning.',
     history: ['2026-12-09: registrert']
   },
@@ -302,7 +348,7 @@ export const positions: Position[] = [
       'Ja til å avgi myndighet sak for sak der problemet krysser grenser, med innsyn og mulighet til å si opp.',
     status: 'utledet',
     reason: 'Klima, smitte, skatteflukt og AI kan ikke løses nasjonalt.',
-    principles: [1, 2],
+    principles: [2, 8],
     conflicts: 'Avstand mellom borger og beslutning.',
     history: ['2026-12-09: registrert']
   },
@@ -310,11 +356,14 @@ export const positions: Position[] = [
     topic: 'Sivil ulydighet',
     stance:
       'Legitimt når loven gir skade som ikke kan gjøres om, og ingen åpen vei til endring finnes. Åpent, og med vilje til å ta straffen.',
-    status: 'utledet',
+    status: 'vedtatt',
     reason: 'Det som ikke kan reverseres, veier tyngst.',
-    principles: [1, 5],
+    principles: [2, 3],
     conflicts: 'Respekten for flertallsvedtak.',
-    history: ['2026-12-09: registrert']
+    history: [
+      '2026-12-09: registrert',
+      '2026-12-09: godkjent av eier uten endring'
+    ]
   },
   {
     topic: 'Menneskerettigheter som mangler',
@@ -322,7 +371,7 @@ export const positions: Position[] = [
       'Retten til digital integritet og til forklaring og menneskelig overprøving av automatiske vedtak. Deretter fremtidige generasjoners rett til levelig klima.',
     status: 'utledet',
     reason: 'Vernet fra 1948 er skrevet mot staten, ikke mot modeller.',
-    principles: [5, 1],
+    principles: [2, 3],
     history: ['2026-12-09: registrert']
   },
   {
@@ -332,7 +381,7 @@ export const positions: Position[] = [
     status: 'utledet',
     reason:
       'Kunnskap bygger på generasjoners felles arbeid, og tilgang veier tyngre enn monopol.',
-    principles: [6, 4, 2],
+    principles: [4, 5, 8],
     conflicts: 'Privat vilje til å investere uten patent.',
     history: ['2026-12-09: registrert']
   },
@@ -342,7 +391,7 @@ export const positions: Position[] = [
       'Nei for dagens systemer. Rettigheter følger evnen til å lide, ikke evnen til å løse oppgaver. Spørsmålet tas opp igjen hvis en modell viser tegn til opplevelse.',
     status: 'utledet',
     reason: 'Juridisk status for AI ville i dag bli et skjold for eierne.',
-    principles: [2, 4],
+    principles: [4, 8],
     conflicts: 'Teknologioptimismen i prinsipp 3.',
     history: ['2026-12-09: registrert']
   },
@@ -352,7 +401,7 @@ export const positions: Position[] = [
       'Moralsk status følger sansing, interesser og sårbarhet, ikke artstilhørighet. Dyr som kan lide, har krav på vern deretter.',
     status: 'utledet',
     reason: 'Artsgrensen er en snarvei, ikke et prinsipp.',
-    principles: [2],
+    principles: [8],
     conflicts: 'Matproduksjon, forskning og hvor grensen trekkes i praksis.',
     history: ['2026-12-09: registrert']
   },
@@ -362,7 +411,7 @@ export const positions: Position[] = [
       'Du eier dataene dine, identiteten din og enhver digital etterligning av deg. Ingen bruk uten klart formål, tidsgrense og samtykke som kan trekkes.',
     status: 'utledet',
     reason: 'Data om deg er en del av deg.',
-    principles: [5, 6],
+    principles: [3, 5],
     conflicts: 'Forskning og tjenester som lever av store datamengder.',
     history: ['2026-12-09: registrert']
   },
@@ -372,7 +421,7 @@ export const positions: Position[] = [
       'Grunnferdighetene først, fordi den som ikke kan lese, regne og skrive selv, ikke oppdager når maskinen tar feil. Deretter å forstå, etterprøve og overprøve algoritmer, for alle i grunnskolen.',
     status: 'utledet',
     reason: 'Folk skal kontrollere maskinene, ikke bare bruke dem.',
-    principles: [2, 3],
+    principles: [8, 9],
     conflicts: 'Tid i skolen og hva som må ut.',
     history: ['2026-12-09: registrert']
   },
@@ -383,7 +432,7 @@ export const positions: Position[] = [
     status: 'utledet',
     reason:
       'Tiden din er din egen, og avhengighetsskapende design er et valg noen tjener på.',
-    principles: [5, 8],
+    principles: [1, 3],
     conflicts: 'Selvbestemmelse for voksne og ytringsrom på plattformene.',
     history: ['2026-12-09: registrert']
   },
@@ -394,9 +443,108 @@ export const positions: Position[] = [
     status: 'utledet',
     reason:
       'Det som ikke kan reverseres, veier tyngst, og den som skal leve med det, kan ikke samtykke.',
-    principles: [1, 5],
+    principles: [2, 3],
     conflicts: 'Muligheten til å fjerne arvelig sykdom.',
     history: ['2026-12-09: registrert']
+  },
+  {
+    topic: 'Ukraina',
+    stance:
+      'Norge støtter Ukrainas rett til selvforsvar og suverenitet med militær, økonomisk og humanitær støtte. Fremtidspartiet støtter diplomatiske løsninger, men ikke en fred der militær aggresjon belønnes med territorium.',
+    status: 'vedtatt',
+    reason:
+      'En regelbasert verden kan ikke godta at stater utvider territoriet sitt med militær makt. Militær støtte kan være nødvendig for å verne prinsippene som på sikt skal gjøre militær makt mindre nødvendig.',
+    principles: [6, 2, 10],
+    conflicts: 'Faren for opptrapping.',
+    history: ['2026-12-09: skrevet av eier']
+  },
+  {
+    topic: 'Privat og offentlig i helse og skole',
+    stance:
+      'Pragmatisk. Universell tilgang, kvalitet og samfunnsøkonomisk effektivitet er viktigere enn hvem som leverer tjenesten. Private kan bidra med innovasjon og alternativer, men økonomisk status skal ikke avgjøre tilgangen til grunnleggende helse- og utdanningstjenester.',
+    status: 'vedtatt',
+    reason:
+      'Offentlig eierskap garanterer ikke kvalitet, og privat eierskap garanterer ikke effektivitet. Begge er organisatoriske virkemidler, ikke ideologiske mål.',
+    principles: [8, 11, 1],
+    conflicts: 'Todeling når de som kan betale, går foran.',
+    history: ['2026-12-09: skrevet av eier']
+  },
+  {
+    topic: 'Skolen',
+    stance:
+      'Den standardiserte skolemodellen erstattes gradvis av individuelt tilpasset læring. Karakterer viker for dokumentert kompetanse, mestring og kvalitativ tilbakemelding, obligatoriske lekser er ikke standard, alternative skoler og pedagogiske modeller oppmuntres, og alle elever har tilgang til AI-baserte læringsassistenter. Skolen er fortsatt en viktig sosial og fysisk arena.',
+    status: 'vedtatt',
+    reason:
+      'Skolen er organisert rundt historiske begrensninger i hvordan undervisning kan gjennomføres. Teknologi gjør det mulig å tilpasse progresjon, nivå og form til den enkelte.',
+    principles: [9, 8, 11],
+    conflicts: 'Sammenlignbarhet ved opptak, og forskjeller mellom elever.',
+    history: ['2026-12-09: skrevet av eier']
+  },
+  {
+    topic: 'Bolig og tomteverdi',
+    stance:
+      'Boligbeskatningen flyttes gradvis fra bygninger og forbedringer til verdien av tomten. Det blir mindre lønnsomt å la boliger og byggegrunn stå ubrukt der etterspørselen er stor, og enklere å bygge, etablere alternative boformer og utvikle byene. Sekundærboliger forbys ikke, men skattesystemet gir ingen kunstige fordeler til boligspekulasjon.',
+    status: 'vedtatt',
+    reason:
+      'Mye av verdiøkningen på eiendom kommer av knapphet, befolkningsvekst, kollektivtransport og offentlige investeringer, ikke av eierens egen verdiskaping.',
+    principles: [5, 1],
+    conflicts: 'Boligeiere med lav inntekt og høy tomteverdi.',
+    history: ['2026-12-09: skrevet av eier']
+  },
+  {
+    topic: 'Vindkraft på land',
+    stance:
+      'Ja der samlet energiutbytte, naturpåvirkning og samfunnsnytte forsvarer inngrepet. Lokalsamfunn får en reell andel av verdiskapingen, og urfolks rettigheter og naturens langsiktige verdi respekteres. Vindkraft vurderes sammen med kjernekraft, sol, vann, lagring og andre teknologier.',
+    status: 'vedtatt',
+    reason:
+      'Ingen energikilde er uten konsekvenser. Politikken optimaliserer energisystemet som helhet, ikke en ideologisk tilhørighet til én teknologi.',
+    principles: [9, 7, 2],
+    conflicts: 'Naturinngrep og lokal motstand.',
+    history: ['2026-12-09: skrevet av eier']
+  },
+  {
+    topic: 'Oljefondet',
+    stance:
+      'Oljefondet forblir et langsiktig fond for kommende generasjoner. Norge utforsker samtidig hvordan deler av nasjonalformuen kan bygge ny, varig verdiskaping i forskning, teknologi, energi og samfunnsinfrastruktur, organisert adskilt fra ordinær offentlig drift og med strenge krav til langsiktighet, uavhengighet og evaluering.',
+    status: 'vedtatt',
+    reason:
+      'Fremtidige generasjoner arver ikke bare penger, men også infrastruktur, kunnskap, institusjoner og miljø. Å la være å investere i fremtiden kan være like uansvarlig som å bruke opp kapitalen.',
+    principles: [2, 11],
+    conflicts: 'Handlingsregelen og faren for politisk styrte investeringer.',
+    history: ['2026-12-09: skrevet av eier']
+  },
+  {
+    topic: 'Kjønn og juridisk kjønn',
+    stance:
+      'Den enkelte har rett til å definere sin egen kjønnsidentitet. Staten registrerer kjønn bare når det finnes et konkret og legitimt behov. På sikt undersøkes det om juridisk kjønn kan fjernes som generell administrativ kategori. Biologiske og medisinske opplysninger brukes der de er relevante, uten å definere juridisk eller sosial identitet.',
+    status: 'vedtatt',
+    reason:
+      'Selvbestemmelse og kunnskapsbasert praksis er ikke motsetninger. Staten trenger ikke kategorisere mennesker mer enn konkrete samfunnsfunksjoner krever.',
+    principles: [3, 8],
+    conflicts: 'Statistikk, idrett og kjønnsdelte tilbud.',
+    history: ['2026-12-09: skrevet av eier']
+  },
+  {
+    topic: 'Distrikt, landbruk og rovdyr',
+    stance:
+      'Bosettingsmønstre, arbeidsplasser og produksjonsformer opprettholdes ikke bare fordi de er tradisjonelle. Distriktspolitikken sikrer livskvalitet, digital infrastruktur, mobilitet og grunnleggende tjenester også utenfor byene. Landbruket prioriterer matsikkerhet, dyrevelferd, bærekraft og teknologi, og nye proteinkilder og produksjonsmetoder utforskes aktivt. Rovdyr forvaltes på økologisk kunnskap.',
+    status: 'vedtatt',
+    reason:
+      'Målet er levende lokalsamfunn og et robust matsystem, ikke å bevare dagens landbruksmodell, kommunestruktur eller næringssammensetning for alltid.',
+    principles: [8, 1, 10],
+    conflicts: 'Tradisjon, kulturlandskap og beredskap.',
+    history: ['2026-12-09: skrevet av eier']
+  },
+  {
+    topic: 'Forsvar og verneplikt',
+    stance:
+      'Forsvarsbudsjettet settes ut fra faktiske sikkerhetsbehov, ikke en vilkårlig prosent av BNP. Satsingen går til teknologisk kompetanse, cybersikkerhet, vern av kritisk infrastruktur, energisikkerhet, matberedskap og moderne forsvarsteknologi. Militær verneplikt utvikles gradvis til en bredere samfunnsberedskapsordning med mer frivillighet; tvang krever særskilt begrunnelse.',
+    status: 'vedtatt',
+    reason:
+      'Fremtidens trusler ligner ikke nødvendigvis fortidens. Et land kan ha et stort militærbudsjett og likevel være sårbart for digitale angrep, pandemier, forsyningssvikt og teknologisk avhengighet.',
+    principles: [10, 8, 3],
+    conflicts: 'NATOs prosentmål og behovet for mannskap.',
+    history: ['2026-12-09: skrevet av eier']
   }
 ]
 

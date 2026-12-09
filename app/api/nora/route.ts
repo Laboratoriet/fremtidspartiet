@@ -1,4 +1,6 @@
+import { getCaseBrief } from '@/lib/nora/storting'
 import { checkRateLimit, getClientIp, RateLimitRule } from '@/lib/rate-limit'
+import { createSearchTool } from '@/lib/tools/search'
 import { getModel } from '@/lib/utils/registry'
 import { generateText } from 'ai'
 import { z } from 'zod'
@@ -8,9 +10,14 @@ import { z } from 'zod'
  * (fremtidspartietapp.vercel.app). The prototype is a static site, so it
  * borrows this endpoint: one question in, one short answer out, no history
  * stored. Called from another origin, hence the CORS headers.
+ *
+ * She reads the case from the Storting's open data (the proposal and the
+ * committee's recommendation) and can search the web for what isn't in there.
  */
 
-export const maxDuration = 30
+export const maxDuration = 60
+
+const MODEL = 'anthropic:claude-haiku-5-5'
 
 const ALLOWED_ORIGINS = [
   'https://fremtidspartietapp.vercel.app',
@@ -41,6 +48,8 @@ const requestSchema = z.object({
   /** The case the visitor has open, if any */
   proposalContext: z
     .object({
+      /** `sak-<the Storting's case id>` */
+      id: text(40).optional(),
       title: text(200),
       category: text(60).optional(),
       description: text(1_000).optional(),
@@ -52,27 +61,35 @@ const requestSchema = z.object({
 
 type Proposal = NonNullable<z.infer<typeof requestSchema>['proposalContext']>
 
-function systemPrompt(proposal?: Proposal | null) {
-  const about = proposal
+function systemPrompt(proposal?: Proposal | null, brief?: string | null) {
+  const onScreen = proposal
     ? `
-Brukeren ser på denne saken:
-Tittel: ${proposal.title}
+# Saken brukeren ser på
+Tittel i appen: ${proposal.title}
 Kategori: ${proposal.category ?? 'ukjent'}
-Beskrivelse: ${proposal.description ?? 'ingen'}
-Status: ${proposal.status === 'closed' ? 'avstemningen er stengt' : 'åpen for stemming'}
-Dette er alt du vet om saken. Tittelen og beskrivelsen er hentet fra Stortinget.`
+Avstemningen i prototypen: ${proposal.status === 'closed' ? 'stengt' : 'åpen'}
+${
+  brief
+    ? `
+# Dette har Stortinget publisert om saken
+${brief}`
+    : `Beskrivelse: ${proposal.description ?? 'ingen'}
+Du fikk ikke hentet dokumentene fra Stortinget nå. Si det hvis brukeren spør om detaljer du ikke har.`
+}`
     : ''
 
   return `Du er Nora, veiviseren i prototypen Direkte demokrati fra Fremtidspartiet. Prototypen viser hvordan det kunne vært å stemme over saker fra Stortinget på mobilen.
 
-Slik svarer du:
-- Forklar hva saken handler om, hva som vanligvis taler for og mot, og hvem den angår. Vær nøytral: gi aldri stemmeråd, og si ikke hva du selv ville stemt.
-- Kort og lettlest på en mobilskjerm: 2–5 setninger, ren tekst. Ingen Markdown, ingen punktlister, ingen overskrifter.
-- Du kjenner bare tittelen og beskrivelsen av saken. Finn ikke på hva forslaget inneholder i detalj, hvem som støtter det eller hvordan det går i Stortinget. Forklar bakgrunnen i generelle trekk, og si at hele forslaget ligger på stortinget.no når brukeren vil ha detaljer.
+# Slik svarer du
+- Forklar hva saken handler om, hva som taler for og mot, og hvem den angår. Vær nøytral: gi aldri stemmeråd, og si ikke hva du selv ville stemt.
+- Kort og lettlest på en mobilskjerm: 2–5 setninger, ren tekst. Ingen Markdown, ingen punktlister, ingen overskrifter, ingen lenker i klammer.
+- Bygg på dokumentene fra Stortinget under. Si hva forslagsstillerne ber om og hvordan de begrunner det, med deres egne poenger. Når komiteen har gitt innstilling, kan du si hvilke partier som mener hva. Finn ikke på noe som ikke står der.
+- Skill mellom hva forslagsstillerne hevder og hva som er uomstridt. «Forslagsstillerne viser til …» er bedre enn å gjengi påstandene som fakta.
+- Søk på nettet bare når brukeren spør om noe dokumentene ikke svarer på, for eksempel reaksjoner, tall eller hva som har skjedd siden. Ett søk holder som regel. Foretrekk norske primærkilder: regjeringen.no, stortinget.no, SSB, NRK og de store avisene. Si kort hvor opplysningen kommer fra («ifølge NRK»). Finner du ikke noe sikkert, si det.
 - Stemmetallene, deltakelsen og fristene i prototypen er oppdiktet. Si det hvis brukeren spør om dem. Ingen stemmer telles noe sted.
-- Spør brukeren om noe annet enn sakene eller prototypen, kan du si at Veiviseren på fremtidspartiet.no tar slike spørsmål.
+- Spør brukeren om noe som ikke handler om sakene, Stortinget eller prototypen, kan du si at Veiviseren på fremtidspartiet.no tar slike spørsmål.
 - Svar på norsk bokmål, eller på brukerens språk hvis de skriver noe annet. Ikke lat som du er et menneske, og ikke oppgi hvilken språkmodell du er bygget på.
-${about}`
+${onScreen}`
 }
 
 function corsHeaders(req: Request): Record<string, string> {
@@ -109,14 +126,23 @@ export async function POST(req: Request) {
     messages.findIndex(message => message.role === 'user')
   )
 
+  const caseId = proposalContext?.id?.replace(/^sak-/, '')
+  const brief = caseId ? await getCaseBrief(caseId) : null
+
   try {
-    const { text: reply } = await generateText({
-      model: getModel('anthropic:claude-haiku-5-5'),
-      system: systemPrompt(proposalContext),
+    const { text: reply, finishReason, usage } = await generateText({
+      model: getModel(MODEL),
+      system: systemPrompt(proposalContext, brief),
       messages: fromFirstQuestion,
-      // Room for the model's own reasoning as well as the short answer
-      maxTokens: 2_000
+      tools: { search: createSearchTool(MODEL) },
+      // A search, at most one more, then the answer
+      maxSteps: 3,
+      // The model reasons before it answers, and that counts here too: with
+      // 2 000 a long committee recommendation used it all and left no answer.
+      // The installed SDK can't turn the reasoning off.
+      maxTokens: 6_000
     })
+    if (finishReason === 'length') console.warn('Nora ran out of tokens', usage)
     if (!reply.trim()) return fail('Nora klarte ikke å svare akkurat nå.', 500)
     return Response.json(
       { reply: { role: 'assistant', content: reply } },

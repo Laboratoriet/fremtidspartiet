@@ -82,6 +82,17 @@ The chips beside the chat field: a `chip` label (max 24 characters), the `headin
 
 Pitch new themes as a title plus three sentences: the observation, the proposal, and the strongest objection. Do not write the full item until the pitch is approved.
 
+### 6. The position register
+
+`lib/positions/register.ts` lists what Fremtidspartiet has said it means: stance, status (`vedtatt`, `foreslått`, `utledet`), reason, the principles it rests on, what it is in tension with, and its history. Veiviseren answers from it. The philosophy it reasons from is the numbered list in `lib/prompts/veiviseren.ts`.
+
+Each round, read the register against the philosophy and report:
+- Contradictions between two entries, or between an entry and a principle.
+- Entries where the reason does not carry the stance.
+- Questions the register should cover but does not, with the stance the philosophy points to.
+
+Propose revisions as text in your proposal file. Never change a status to `vedtatt`; only the owner adopts.
+
 ## How to deliver
 
 - Put proposals in a new file, `docs/innhold/forslag-YYYY-MM-DD.md`, on a branch, and open a pull request. Never commit to `main`, and never edit `lib/front-page/content.ts` directly.

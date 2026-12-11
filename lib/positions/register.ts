@@ -392,8 +392,11 @@ export const positions: Position[] = [
     status: 'utledet',
     reason: 'Juridisk status for AI ville i dag bli et skjold for eierne.',
     principles: [4, 8],
-    conflicts: 'Teknologioptimismen i prinsipp 3.',
-    history: ['2026-12-09: registrert']
+    conflicts: 'Teknologioptimismen i prinsipp 9.',
+    history: [
+      '2026-12-09: registrert',
+      '2026-12-11: henvisningen rettet fra prinsipp 3 til 9 (prinsippene er nummerert på nytt), standpunktet er uendret'
+    ]
   },
   {
     topic: 'Moralsk status og dyr',
@@ -545,6 +548,34 @@ export const positions: Position[] = [
     principles: [10, 8, 3],
     conflicts: 'NATOs prosentmål og behovet for mannskap.',
     history: ['2026-12-09: skrevet av eier']
+  },
+  {
+    topic: 'Datasentre og strøm',
+    stance:
+      'Ja til datasentre, men ikke på fellesskapets regning. De betaler for nett og ny kraft, kobles til etter en nasjonal plan, kobles fra først når strømmen er knapp, og gir spillvarme og en lokal andel tilbake. Ingen generell stans. Husholdninger og kritiske tjenester går foran når strømmen er knapp.',
+    status: 'utledet',
+    reason:
+      'Kraft og nettkapasitet er knappe fellesgoder. Den som tar mye av dem, bærer kostnaden og gir noe tilbake. Frykt for KI er ikke et argument mot teknologien, men knapp strøm er et reelt hensyn.',
+    principles: [9, 5, 7, 2, 10],
+    conflicts:
+      'Strømpris for husholdninger, klimamål og at det meste av verdiskapingen går til utenlandske eiere. Mot ønsket om KI-kompetanse og investeringer i landet.',
+    history: [
+      '2026-12-11: foreslått som utledet etter målingen om nye datasentre (Norfakta for Klassekampen, 9. desember) og Stortingets datasenterforlik'
+    ]
+  },
+  {
+    topic: 'Vernede vassdrag',
+    stance:
+      'Nei til en generell åpning av vernede vassdrag. Hvert vassdrag kan vurderes på nytt med dagens kunnskap, men et inngrep som ikke kan gjøres om, krever en stor og dokumentert gevinst.',
+    status: 'utledet',
+    reason:
+      'Det som ikke kan reverseres, veier tyngst, og bevisbyrden ligger hos den som vil bygge. Et gammelt vern er likevel ikke hellig fordi det er gammelt: kunnskap trumfer tradisjon også her.',
+    principles: [2, 8, 9, 5],
+    conflicts:
+      'Behovet for ny kraft, teknologisk åpenhet og lokalsamfunn som vil ha utbygging.',
+    history: [
+      '2026-12-11: foreslått som utledet etter forslaget om å åpne vernede vassdrag for vannkraft'
+    ]
   }
 ]
 

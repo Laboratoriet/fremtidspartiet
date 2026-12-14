@@ -19,7 +19,8 @@ export const dynamic = 'force-dynamic'
 const ERRORS: Record<string, string> = {
   wrong: 'Feil passord.',
   ratelimit: 'For mange forsøk. Prøv igjen om ti minutter.',
-  unconfigured: 'Admin er ikke satt opp: ADMIN_PASSWORD og ADMIN_SESSION_SECRET mangler.'
+  unconfigured:
+    'Admin er ikke satt opp: ADMIN_PASSWORD og ADMIN_SESSION_SECRET mangler.'
 }
 
 export default async function AdminLoginPage(props: {

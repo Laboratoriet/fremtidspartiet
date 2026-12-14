@@ -81,7 +81,9 @@ export default async function AdminChatPage(props: {
                 : 'Ikke vurdert for forsiden ennå'}
           </span>
           {feed.entry && (
-            <span className="text-muted-foreground">«{feed.entry.question}»</span>
+            <span className="text-muted-foreground">
+              «{feed.entry.question}»
+            </span>
           )}
         </div>
         {feed.entry ? (

@@ -15,6 +15,7 @@ import { cookies, headers } from 'next/headers'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { ALL_CHATS_KEY } from '@/lib/redis/keys'
+import { currentVisitorUserId, setInternal } from '@/lib/stats/questions'
 import { recheckQuestion, reviewQuestion } from '@/lib/feed/review'
 import {
   addToFeed,
@@ -31,7 +32,9 @@ const LOGIN_LIMIT = [{ name: 'admin-login', limit: 10, windowSeconds: 10 * 60 }]
 async function clientIp(): Promise<string> {
   const headerStore = await headers()
   const forwarded = headerStore.get('x-forwarded-for')
-  return forwarded?.split(',')[0].trim() ?? headerStore.get('x-real-ip') ?? 'unknown'
+  return (
+    forwarded?.split(',')[0].trim() ?? headerStore.get('x-real-ip') ?? 'unknown'
+  )
 }
 
 export async function loginAdmin(formData: FormData) {
@@ -88,9 +91,14 @@ export async function listAllChats(page = 0) {
   const redis = await getRedisClient()
   const total = await redis.zcard(ALL_CHATS_KEY)
   const start = page * ADMIN_PAGE_SIZE
-  const keys = await redis.zrange(ALL_CHATS_KEY, start, start + ADMIN_PAGE_SIZE - 1, {
-    rev: true
-  })
+  const keys = await redis.zrange(
+    ALL_CHATS_KEY,
+    start,
+    start + ADMIN_PAGE_SIZE - 1,
+    {
+      rev: true
+    }
+  )
   const chats = (
     await Promise.all(keys.map(key => redis.hgetall<Record<string, any>>(key)))
   )
@@ -126,7 +134,10 @@ export async function getFeedStatus(
   chatId: string
 ): Promise<{ entry: FeedQuestion | null; reviewed: boolean }> {
   await requireAdmin()
-  return { entry: await getFeedEntry(chatId), reviewed: await isReviewed(chatId) }
+  return {
+    entry: await getFeedEntry(chatId),
+    reviewed: await isReviewed(chatId)
+  }
 }
 
 export async function removeChatFromFeed(chatId: string) {
@@ -146,17 +157,25 @@ export async function addChatToFeed(chatId: string) {
       ? first.content
       : Array.isArray(first?.content)
         ? first.content
-            .map(part => (part && typeof part === 'object' && 'text' in part ? String(part.text) : ''))
+            .map(part =>
+              part && typeof part === 'object' && 'text' in part
+                ? String(part.text)
+                : ''
+            )
             .join('')
         : ''
   if (!question.trim()) return
-  await addToFeed(chatId, question.trim(), chat?.createdAt.getTime(), { immediate: true })
+  await addToFeed(chatId, question.trim(), chat?.createdAt.getTime(), {
+    immediate: true
+  })
   revalidatePath('/')
   revalidatePath(`/admin/${chatId}`)
 }
 
 /** Review the newest chats that were never reviewed (e.g. everything before the feed existed). */
-export async function backfillFeed(limit = 100): Promise<{ reviewed: number; published: number }> {
+export async function backfillFeed(
+  limit = 100
+): Promise<{ reviewed: number; published: number }> {
   await requireAdmin()
   const redis = await getRedisClient()
   const keys = await redis.zrange(ALL_CHATS_KEY, 0, limit - 1, { rev: true })
@@ -171,7 +190,11 @@ export async function backfillFeed(limit = 100): Promise<{ reviewed: number; pub
         ? first.content
         : Array.isArray(first?.content)
           ? first.content
-              .map(part => (part && typeof part === 'object' && 'text' in part ? String(part.text) : ''))
+              .map(part =>
+                part && typeof part === 'object' && 'text' in part
+                  ? String(part.text)
+                  : ''
+              )
               .join('')
           : ''
     if (!question.trim()) continue
@@ -188,7 +211,10 @@ export async function backfillFeed(limit = 100): Promise<{ reviewed: number; pub
  * rules and take down the ones that no longer pass. Run after tightening
  * the classifier. A removed question can be put back from its chat page.
  */
-export async function recheckFeed(): Promise<{ checked: number; removed: number }> {
+export async function recheckFeed(): Promise<{
+  checked: number
+  removed: number
+}> {
   await requireAdmin()
   const redis = await getRedisClient()
   const ids = await redis.zrange(FEED_ENTRIES_KEY, 0, -1)
@@ -248,4 +274,22 @@ export async function reindexAllChats(): Promise<{ indexed: number }> {
   } while (cursor !== '0')
   revalidatePath('/admin')
   return { indexed }
+}
+
+/** Marks a visitor id as ours (or not), so the statistics leave it out. */
+export async function markVisitorInternal(formData: FormData) {
+  await requireAdmin()
+  const userId = String(formData.get('userId') ?? '')
+  if (!userId.startsWith('anon:')) return
+  await setInternal(userId, formData.get('internal') === 'true')
+  revalidatePath('/admin/statistikk')
+}
+
+/** «Dette er meg»: marks the browser the admin is using right now. */
+export async function markThisBrowserInternal(formData: FormData) {
+  await requireAdmin()
+  const userId = await currentVisitorUserId()
+  if (!userId) return
+  await setInternal(userId, formData.get('internal') === 'true')
+  revalidatePath('/admin/statistikk')
 }

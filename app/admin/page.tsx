@@ -33,14 +33,19 @@ export default async function AdminPage(props: {
   }>
 }) {
   await requireAdmin()
-  const { page: pageParam, reindexed, feed, rechecked } = await props.searchParams
+  const {
+    page: pageParam,
+    reindexed,
+    feed,
+    rechecked
+  } = await props.searchParams
   const feedResult = feed?.match(/^(\d+)of(\d+)$/)
   const recheckResult = rechecked?.match(/^(\d+)of(\d+)$/)
   const page = Math.max(0, Number(pageParam) || 0)
   const { chats, total, pageCount } = await listAllChats(page)
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-10">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 pb-10 pt-16 md:pt-10">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Samtaler</h1>
@@ -48,7 +53,10 @@ export default async function AdminPage(props: {
             {total} samtaler totalt. Kun synlig for deg.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Button asChild variant="outline" size="sm">
+            <Link href="/admin/statistikk">Statistikk</Link>
+          </Button>
           <form action={backfillFeedAndRedirect}>
             <Button type="submit" variant="outline" size="sm">
               Fyll forsiden
@@ -79,13 +87,14 @@ export default async function AdminPage(props: {
       )}
       {recheckResult && (
         <p className="rounded-md border bg-muted/40 px-3 py-2 text-sm">
-          Forsiden sjekket på nytt: {recheckResult[1]} av {recheckResult[2]} spørsmål tatt ned.
+          Forsiden sjekket på nytt: {recheckResult[1]} av {recheckResult[2]}{' '}
+          spørsmål tatt ned.
         </p>
       )}
       {feedResult && (
         <p className="rounded-md border bg-muted/40 px-3 py-2 text-sm">
-          Forsiden fylt: {feedResult[1]} av {feedResult[2]} nye spørsmål godkjent.
-          Godkjente spørsmål vises etter ventetiden.
+          Forsiden fylt: {feedResult[1]} av {feedResult[2]} nye spørsmål
+          godkjent. Godkjente spørsmål vises etter ventetiden.
         </p>
       )}
 

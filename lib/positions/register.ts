@@ -348,9 +348,12 @@ export const positions: Position[] = [
       'Ja til å avgi myndighet sak for sak der problemet krysser grenser, med innsyn og mulighet til å si opp.',
     status: 'utledet',
     reason: 'Klima, smitte, skatteflukt og AI kan ikke løses nasjonalt.',
-    principles: [2, 8],
+    principles: [2, 7, 8],
     conflicts: 'Avstand mellom borger og beslutning.',
-    history: ['2026-12-09: registrert']
+    history: [
+      '2026-12-09: registrert',
+      '2026-12-18: henvisningene rettet (prinsippene er nummerert på nytt, prinsipp 7 lagt til), standpunktet er uendret'
+    ]
   },
   {
     topic: 'Sivil ulydighet',
@@ -381,9 +384,12 @@ export const positions: Position[] = [
     status: 'utledet',
     reason:
       'Kunnskap bygger på generasjoners felles arbeid, og tilgang veier tyngre enn monopol.',
-    principles: [4, 5, 8],
+    principles: [5, 8],
     conflicts: 'Privat vilje til å investere uten patent.',
-    history: ['2026-12-09: registrert']
+    history: [
+      '2026-12-09: registrert',
+      '2026-12-18: henvisningene rettet (prinsippene er nummerert på nytt), standpunktet er uendret'
+    ]
   },
   {
     topic: 'Rettigheter for kunstig intelligens',
@@ -391,11 +397,12 @@ export const positions: Position[] = [
       'Nei for dagens systemer. Rettigheter følger evnen til å lide, ikke evnen til å løse oppgaver. Spørsmålet tas opp igjen hvis en modell viser tegn til opplevelse.',
     status: 'utledet',
     reason: 'Juridisk status for AI ville i dag bli et skjold for eierne.',
-    principles: [4, 8],
+    principles: [6, 8],
     conflicts: 'Teknologioptimismen i prinsipp 9.',
     history: [
       '2026-12-09: registrert',
-      '2026-12-11: henvisningen rettet fra prinsipp 3 til 9 (prinsippene er nummerert på nytt), standpunktet er uendret'
+      '2026-12-11: henvisningen rettet fra prinsipp 3 til 9 (prinsippene er nummerert på nytt), standpunktet er uendret',
+      '2026-12-18: henvisningene rettet (prinsippene er nummerert på nytt), standpunktet er uendret'
     ]
   },
   {
@@ -575,6 +582,48 @@ export const positions: Position[] = [
       'Behovet for ny kraft, teknologisk åpenhet og lokalsamfunn som vil ha utbygging.',
     history: [
       '2026-12-11: foreslått som utledet etter forslaget om å åpne vernede vassdrag for vannkraft'
+    ]
+  },
+  {
+    topic: 'Aldersgrense for sosiale medier',
+    stance:
+      'Regulér designet før brukerne. Avhengighetsskapende design forbys for alle plattformer barn bruker. En aldersgrense kan prøves som tidsbegrenset forsøk, men bare hvis verifiseringen kun sier «over eller under», en analog vei finnes, og en fast evaluering kan avvikle den.',
+    status: 'utledet',
+    reason:
+      'Barn har krav på vern, men en grense legger ansvaret på barna og familiene i stedet for på dem som bygde produktet. Erfaringen så langt gir lite grunnlag for å vite at en grense virker (Australia, innført desember 2025, omtales som lite vellykket), og et samfunn som kan lære, prøver tiltak det også kan fjerne.',
+    principles: [1, 6, 8, 10, 11],
+    conflicts:
+      'Barns vern mot barns eget rom på nett, det vedtatte kravet om en analog vei, og at 13–15-åringer stenges ute fra plattformer der den offentlige samtalen finnes.',
+    history: [
+      '2026-12-18: foreslått som utledet etter regjeringens lovforslag om 16 år (omtalt 17. desember)'
+    ]
+  },
+  {
+    topic: 'KI-kompetanse og tillit',
+    stance:
+      'Målet er velbegrunnet tillit, ikke mer tillit. Voksne får tilgang til og opplæring i KI uavhengig av utdanning og inntekt, og systemene kan etterprøves av andre enn eierne. Uro for manipulasjon og maktkonsentrasjon er et argument for innsyn og kontroll, ikke for å bremse teknologien.',
+    status: 'utledet',
+    reason:
+      'Teknologi som bare noen få mestrer eller kan kontrollere, flytter makt til dem. Lav tillit uten innsikt er frykt, og frykt er en dårlig rådgiver. Lav tillit fordi man ikke kan sjekke, er en opplysning vi bør ta på alvor.',
+    principles: [6, 8, 9, 10, 11],
+    conflicts:
+      'Hvem som betaler for opplæring og tilgang, og hvor mye staten skal styre hva folk lærer om KI.',
+    history: [
+      '2026-12-18: foreslått som utledet etter undersøkelsen fra Institutt for samfunnsforskning om KI-bruk og tillit (25. juni 2026). Utfyller «Utdanning i et AI-samfunn», som gjelder grunnskolen'
+    ]
+  },
+  {
+    topic: 'Legemiddelberedskap',
+    stance:
+      'Beredskap ut fra risiko, ikke selvforsyning for alt. Ja til lagre av de legemidlene som mangler verst, til felles innkjøp og lagring med andre land, og til egen produksjon der den faktisk gjør forsyningen tryggere. Nei til å bygge alt hjemme av frykt for å bli avhengig.',
+    status: 'utledet',
+    reason:
+      'Å være nesten helt avhengig av import er makt andre har over oss, og makt skal kunne utfordres. Full selvforsyning ville likevel være et svar på frykt, ikke på kunnskap om hva som faktisk mangler. En åpen risikovurdering som revideres hvert år, lar oss rette feil.',
+    principles: [6, 8, 10, 11],
+    conflicts:
+      'Kostnad og lagerhold mot sikkerhet, og at beredskap lett brukes til å støtte nasjonal industri.',
+    history: [
+      '2026-12-18: foreslått som utledet etter Stortingets vedtak 28. mai 2026 om en oppdatert plan for legemiddelberedskap, og etter spørsmål fra besøkende'
     ]
   }
 ]
